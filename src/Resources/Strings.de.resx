@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="CLI_AdminNeeded" xml:space="preserve"><value>Admin-Rechte nötig – bitte UAC bestätigen …</value></data>
+  <data name="CLI_AppsAvg" xml:space="preserve"><value> · Ø {0} W über {1} h</value></data>
+  <data name="CLI_AppsColApp" xml:space="preserve"><value>App</value></data>
+  <data name="CLI_AppsColParts" xml:space="preserve"><value>  CPU  Disp  Netz  Disk  Rest</value></data>
+  <data name="CLI_AppsColShare" xml:space="preserve"><value>Anteil</value></data>
+  <data name="CLI_AppsColWh" xml:space="preserve"><value>≈ Wh</value></data>
+  <data name="CLI_AppsFooter" xml:space="preserve"><value> Summe ≈ {0} Wh · Spalten CPU…Rest = Aufteilung der App-Energie in %</value></data>
+  <data name="CLI_AppsMeasured" xml:space="preserve"><value>Gemessen</value></data>
+  <data name="CLI_AppsMeasuredBreakdown" xml:space="preserve"><value> (Kerne {0} · RAM {1})</value></data>
+  <data name="CLI_AppsNoData" xml:space="preserve"><value>Keine Energiedaten im Zeitraum.</value></data>
+  <data name="CLI_AppsSubBatteryOnly" xml:space="preserve"><value> · nur Akkubetrieb</value></data>
+  <data name="CLI_AppsSubLast" xml:space="preserve"><value> · letzte {0} h</value></data>
+  <data name="CLI_AppsSubSource" xml:space="preserve"><value> · Quelle: Windows-Energieschätzung (SRUM)</value></data>
+  <data name="CLI_AppsTitle" xml:space="preserve"><value>Energie pro App</value></data>
+  <data name="CLI_AppUnassigned" xml:space="preserve"><value>(nicht zugeordnet)</value></data>
+  <data name="CLI_AppUnknown" xml:space="preserve"><value>(unbekannt)</value></data>
+  <data name="CLI_BacklightLine" xml:space="preserve"><value>Beleuchtung {0}</value></data>
+  <data name="CLI_BatteryCapacityLine" xml:space="preserve"><value>{0} von {1} Wh</value></data>
+  <data name="CLI_BatteryHealthLine" xml:space="preserve"><value>{0} {1} % der Nennkapazität ({2} Wh)</value></data>
+  <data name="CLI_BatteryReportFailed" xml:space="preserve"><value>Bericht konnte nicht erstellt werden.</value></data>
+  <data name="CLI_BatteryReportOpened" xml:space="preserve"><value>Bericht geöffnet: {0}</value></data>
+  <data name="CLI_BatteryTip" xml:space="preserve"><value> Tipp: 'yoga laden schonen' hält den Akku bei ~80 % – gut, wenn das Gerät meist am Netz hängt.</value></data>
+  <data name="CLI_Boost_Aggressive" xml:space="preserve"><value>aggressiv</value></data>
+  <data name="CLI_Boost_AggressiveGuaranteed" xml:space="preserve"><value>aggressiv (garantiert)</value></data>
+  <data name="CLI_Boost_Efficient" xml:space="preserve"><value>effizient</value></data>
+  <data name="CLI_Boost_EfficientAggressive" xml:space="preserve"><value>effizient aggressiv</value></data>
+  <data name="CLI_Boost_EfficientAggressiveGuaranteed" xml:space="preserve"><value>effizient aggr. (garantiert)</value></data>
+  <data name="CLI_Boost_Off" xml:space="preserve"><value>aus</value></data>
+  <data name="CLI_Boost_On" xml:space="preserve"><value>an</value></data>
+  <data name="CLI_BoostHint" xml:space="preserve"><value> Turbo aus spart auf Akku deutlich Strom, kostet Spitzenleistung.</value></data>
+  <data name="CLI_Cancelled" xml:space="preserve"><value>Abgebrochen.</value></data>
+  <data name="CLI_Charge_Conservation" xml:space="preserve"><value>Schonen (Erhaltungsmodus ~80 %)</value></data>
+  <data name="CLI_Charge_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="CLI_Charge_Rapid" xml:space="preserve"><value>Schnellladen</value></data>
+  <data name="CLI_Charge_Unknown" xml:space="preserve"><value>unbekannt</value></data>
+  <data name="CLI_ChargeUsageHint" xml:space="preserve"><value> Ändern: yoga laden normal | schonen | schnell</value></data>
+  <data name="CLI_ChargingWatts" xml:space="preserve"><value>lädt {0} W</value></data>
+  <data name="CLI_CpuLine" xml:space="preserve"><value>{0} % · {1} GHz · {2}</value></data>
+  <data name="CLI_CpuTurboLine" xml:space="preserve"><value>Netz {0} · Akku {1}</value></data>
+  <data name="CLI_Device_NotFound" xml:space="preserve"><value>{0}: kein internes Gerät gefunden.</value></data>
+  <data name="CLI_Device_Pen" xml:space="preserve"><value>Stift</value></data>
+  <data name="CLI_Device_Touchpad" xml:space="preserve"><value>Touchpad</value></data>
+  <data name="CLI_Device_Touchscreen" xml:space="preserve"><value>Touchscreen</value></data>
+  <data name="CLI_DischargingWatts" xml:space="preserve"><value>entlädt {0} W</value></data>
+  <data name="CLI_DisplayLine" xml:space="preserve"><value>{0} · {1} · Helligkeit {2} %</value></data>
+  <data name="CLI_DriverMissing" xml:space="preserve"><value>EnergyDrv-Treiber fehlt – Lenovo-Funktionen nicht verfügbar</value></data>
+  <data name="CLI_EnergySaverSuffix" xml:space="preserve"><value> · Energiesparen aktiv</value></data>
+  <data name="CLI_FnQHint" xml:space="preserve"><value>   (Fn+Q / yoga modus)</value></data>
+  <data name="CLI_FullIn" xml:space="preserve"><value> · voll in ~{0}</value></data>
+  <data name="CLI_HealthLine" xml:space="preserve"><value>{0} / {1} Wh ({2} %) · {3} Zyklen</value></data>
+  <data name="CLI_Help_AliasNote" xml:space="preserve"><value>Deutsche Befehlsnamen sind weiterhin verfügbar (Kompatibilität).</value></data>
+  <data name="CLI_HelpCmd_Apps" xml:space="preserve"><value>yoga apps [stunden] [--akku]</value></data>
+  <data name="CLI_HelpCmd_Battery" xml:space="preserve"><value>yoga akku [--report]</value></data>
+  <data name="CLI_HelpCmd_Boost" xml:space="preserve"><value>yoga boost an|aus|effizient [--ac|--dc]</value></data>
+  <data name="CLI_HelpCmd_Brightness" xml:space="preserve"><value>yoga hell [0-100]</value></data>
+  <data name="CLI_HelpCmd_Charge" xml:space="preserve"><value>yoga laden normal|schonen|schnell</value></data>
+  <data name="CLI_HelpCmd_CpuMax" xml:space="preserve"><value>yoga cpumax 5-100 [--ac|--dc]</value></data>
+  <data name="CLI_HelpCmd_FnLock" xml:space="preserve"><value>yoga fnlock an|aus</value></data>
+  <data name="CLI_HelpCmd_Hz" xml:space="preserve"><value>yoga hz [60|120|min|max]</value></data>
+  <data name="CLI_HelpCmd_Keyboard" xml:space="preserve"><value>yoga tastatur aus|niedrig|hoch|auto</value></data>
+  <data name="CLI_HelpCmd_Live" xml:space="preserve"><value>yoga live [sek]</value></data>
+  <data name="CLI_HelpCmd_Mode" xml:space="preserve"><value>yoga modus spar|auto|max</value></data>
+  <data name="CLI_HelpCmd_Pen" xml:space="preserve"><value>yoga stift an|aus</value></data>
+  <data name="CLI_HelpCmd_Plan" xml:space="preserve"><value>yoga plan [name|nr]</value></data>
+  <data name="CLI_HelpCmd_Status" xml:space="preserve"><value>yoga [status]</value></data>
+  <data name="CLI_HelpCmd_Top" xml:space="preserve"><value>yoga top [anzahl]</value></data>
+  <data name="CLI_HelpCmd_Touch" xml:space="preserve"><value>yoga touch an|aus</value></data>
+  <data name="CLI_HelpCmd_Touchpad" xml:space="preserve"><value>yoga touchpad an|aus</value></data>
+  <data name="CLI_HelpCmd_Usb" xml:space="preserve"><value>yoga usb an|aus</value></data>
+  <data name="CLI_HelpCmd_WinMode" xml:space="preserve"><value>yoga winmodus effizienz|ausgeglichen|leistung</value></data>
+  <data name="CLI_HelpDesc_Apps" xml:space="preserve"><value>Energieverbrauch pro App laut Windows (Admin)</value></data>
+  <data name="CLI_HelpDesc_Battery" xml:space="preserve"><value>Akku-Details, Gesundheit, Zyklen</value></data>
+  <data name="CLI_HelpDesc_Boost" xml:space="preserve"><value>CPU-Turbo</value></data>
+  <data name="CLI_HelpDesc_Brightness" xml:space="preserve"><value>Bildschirmhelligkeit</value></data>
+  <data name="CLI_HelpDesc_Charge" xml:space="preserve"><value>Lademodus (schonen = Erhaltungsmodus ~80 %)</value></data>
+  <data name="CLI_HelpDesc_CpuMax" xml:space="preserve"><value>Max. Prozessorleistung in %</value></data>
+  <data name="CLI_HelpDesc_FnLock" xml:space="preserve"><value>Fn-Lock</value></data>
+  <data name="CLI_HelpDesc_Hz" xml:space="preserve"><value>Bildwiederholrate internes Display</value></data>
+  <data name="CLI_HelpDesc_Keyboard" xml:space="preserve"><value>Tastaturbeleuchtung</value></data>
+  <data name="CLI_HelpDesc_Live" xml:space="preserve"><value>Live-Monitor: Watt, CPU/GPU, Top-Programme, Hotkeys</value></data>
+  <data name="CLI_HelpDesc_Mode" xml:space="preserve"><value>Lenovo-Leistungsmodus + Windows-Energiemodus</value></data>
+  <data name="CLI_HelpDesc_Pen" xml:space="preserve"><value>Stift-Eingabe (Admin)</value></data>
+  <data name="CLI_HelpDesc_Plan" xml:space="preserve"><value>Windows-Energiepläne anzeigen/wechseln</value></data>
+  <data name="CLI_HelpDesc_Status" xml:space="preserve"><value>Alles auf einen Blick</value></data>
+  <data name="CLI_HelpDesc_Top" xml:space="preserve"><value>Programme nach CPU/GPU/RAM (1 s Messung)</value></data>
+  <data name="CLI_HelpDesc_Touch" xml:space="preserve"><value>Touchscreen (Admin)</value></data>
+  <data name="CLI_HelpDesc_Touchpad" xml:space="preserve"><value>Touchpad (Admin)</value></data>
+  <data name="CLI_HelpDesc_Usb" xml:space="preserve"><value>USB-Laden, wenn das Gerät aus ist/schläft</value></data>
+  <data name="CLI_HelpDesc_WinMode" xml:space="preserve"><value>Nur den Windows-Energiemodus</value></data>
+  <data name="CLI_HelpGroup_Energy" xml:space="preserve"><value>Energie</value></data>
+  <data name="CLI_HelpGroup_Hardware" xml:space="preserve"><value>Yoga-Hardware</value></data>
+  <data name="CLI_HelpGroup_Overview" xml:space="preserve"><value>Übersicht</value></data>
+  <data name="CLI_HelpTitle" xml:space="preserve"><value> – Lenovo Yoga Steuerung &amp; Statistik</value></data>
+  <data name="CLI_HzAvailable" xml:space="preserve"><value>  verfügbar: {0} Hz</value></data>
+  <data name="CLI_KeyboardLine" xml:space="preserve"><value>Fn-Lock {0} · Beleuchtung {1}</value></data>
+  <data name="CLI_Label_Battery" xml:space="preserve"><value>Akku</value></data>
+  <data name="CLI_Label_Brightness" xml:space="preserve"><value>Helligkeit</value></data>
+  <data name="CLI_Label_Capacity" xml:space="preserve"><value>Kapazität</value></data>
+  <data name="CLI_Label_Charge" xml:space="preserve"><value>Ladung</value></data>
+  <data name="CLI_Label_ChargeMode" xml:space="preserve"><value>Lademodus</value></data>
+  <data name="CLI_Label_Cpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="CLI_Label_CpuMax" xml:space="preserve"><value>CPU max.</value></data>
+  <data name="CLI_Label_CpuTurbo" xml:space="preserve"><value>CPU-Turbo</value></data>
+  <data name="CLI_Label_Cycles" xml:space="preserve"><value>Zyklen</value></data>
+  <data name="CLI_Label_Display" xml:space="preserve"><value>Display</value></data>
+  <data name="CLI_Label_Health" xml:space="preserve"><value>Gesundheit</value></data>
+  <data name="CLI_Label_Input" xml:space="preserve"><value>Eingabe</value></data>
+  <data name="CLI_Label_Keyboard" xml:space="preserve"><value>Tastatur</value></data>
+  <data name="CLI_Label_Lenovo" xml:space="preserve"><value>Lenovo</value></data>
+  <data name="CLI_Label_LenovoMode" xml:space="preserve"><value>Lenovo-Modus</value></data>
+  <data name="CLI_Label_Memory" xml:space="preserve"><value>Speicher</value></data>
+  <data name="CLI_Label_Mode" xml:space="preserve"><value>Modus</value></data>
+  <data name="CLI_Label_Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="CLI_Label_Posture" xml:space="preserve"><value>Haltung</value></data>
+  <data name="CLI_Label_Power" xml:space="preserve"><value>Leistung</value></data>
+  <data name="CLI_Label_UsbCharging" xml:space="preserve"><value>USB-Laden</value></data>
+  <data name="CLI_Label_Voltage" xml:space="preserve"><value>Spannung</value></data>
+  <data name="CLI_Label_Windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="CLI_LiveChargeMode" xml:space="preserve"><value>Lademodus: {0}</value></data>
+  <data name="CLI_LiveChargePiece" xml:space="preserve"><value> · Laden {0}</value></data>
+  <data name="CLI_LiveDisplay" xml:space="preserve"><value>Display: {0} Hz</value></data>
+  <data name="CLI_LiveFnLock" xml:space="preserve"><value>Fn-Lock: {0}</value></data>
+  <data name="CLI_LiveHint" xml:space="preserve"><value>   [1] Sparen [2] Auto [3] Max  [c] Laden [h] Hz [k] Licht [f] Fn [t] Touch [s] Sort [q] Ende</value></data>
+  <data name="CLI_LiveKeyboard" xml:space="preserve"><value>Tastatur: {0}</value></data>
+  <data name="CLI_LiveModeBalanced" xml:space="preserve"><value>Modus: Intelligent</value></data>
+  <data name="CLI_LiveModePerformance" xml:space="preserve"><value>Modus: Extreme Leistung</value></data>
+  <data name="CLI_LiveModeQuiet" xml:space="preserve"><value>Modus: Akku sparen</value></data>
+  <data name="CLI_LiveSort" xml:space="preserve"><value>Sortierung: {0}</value></data>
+  <data name="CLI_LiveTitle" xml:space="preserve"><value>Yoga Live</value></data>
+  <data name="CLI_LiveTouchCancelled" xml:space="preserve"><value>Touchscreen: abgebrochen</value></data>
+  <data name="CLI_LiveTouchToggled" xml:space="preserve"><value>Touchscreen umgeschaltet</value></data>
+  <data name="CLI_LiveWattFootnote" xml:space="preserve"><value> ≈ Watt = grobe Zuordnung der gemessenen Kern-/GPU-Leistung nach Anteil</value></data>
+  <data name="CLI_MemoryDetails" xml:space="preserve"><value> · Commit {0}/{1} GB · Auslagerung {2} % · Paging {3} Seiten/s</value></data>
+  <data name="CLI_MemoryUsed" xml:space="preserve"><value>{0} / {1} GB ({2} %)</value></data>
+  <data name="CLI_Mode_Balanced" xml:space="preserve"><value>Intelligent (ausgeglichen)</value></data>
+  <data name="CLI_Mode_Performance" xml:space="preserve"><value>Extreme Leistung</value></data>
+  <data name="CLI_Mode_Quiet" xml:space="preserve"><value>Akku sparen</value></data>
+  <data name="CLI_Mode_Unknown" xml:space="preserve"><value>unbekannt</value></data>
+  <data name="CLI_ModeUsageHint" xml:space="preserve"><value> Ändern: yoga modus spar | auto | max   (--nur-lenovo lässt Windows unverändert)</value></data>
+  <data name="CLI_NoBattery" xml:space="preserve"><value>kein Akku</value></data>
+  <data name="CLI_NoBatteryFound" xml:space="preserve"><value>Kein Akku gefunden.</value></data>
+  <data name="CLI_Off" xml:space="preserve"><value>aus</value></data>
+  <data name="CLI_On" xml:space="preserve"><value>an</value></data>
+  <data name="CLI_OnAcNotCharging" xml:space="preserve"><value>Netzbetrieb, lädt nicht</value></data>
+  <data name="CLI_Posture_Laptop" xml:space="preserve"><value>Laptop</value></data>
+  <data name="CLI_Posture_Tablet" xml:space="preserve"><value>Tablet</value></data>
+  <data name="CLI_PowerBreakdown" xml:space="preserve"><value> (Kerne {0} · GPU {1} · RAM {2})</value></data>
+  <data name="CLI_PowerSoc" xml:space="preserve"><value>SoC {0}</value></data>
+  <data name="CLI_ProcsHeaderCount" xml:space="preserve"><value>Anz</value></data>
+  <data name="CLI_ProcsHeaderCpu" xml:space="preserve"><value>CPU %</value></data>
+  <data name="CLI_ProcsHeaderGpu" xml:space="preserve"><value>GPU %</value></data>
+  <data name="CLI_ProcsHeaderName" xml:space="preserve"><value>Programm</value></data>
+  <data name="CLI_ProcsHeaderRam" xml:space="preserve"><value>RAM MB</value></data>
+  <data name="CLI_ProcsHeaderWatt" xml:space="preserve"><value>≈ Watt</value></data>
+  <data name="CLI_Sort_Watt" xml:space="preserve"><value>≈ Watt</value></data>
+  <data name="CLI_TimeLeft" xml:space="preserve"><value> · noch ~{0}</value></data>
+  <data name="CLI_UnknownCommand" xml:space="preserve"><value>Unbekannter Befehl: {0}</value></data>
+  <data name="CLI_UsbLine" xml:space="preserve"><value>im Aus/Standby {0}</value></data>
+  <data name="CLI_WindowsLine" xml:space="preserve"><value>{0} · Plan {1}</value></data>
+  <data name="UI_Battery_Charging" xml:space="preserve"><value>Lädt · {0} W</value></data>
+  <data name="UI_Battery_Discharging" xml:space="preserve"><value>Entlädt · {0} W</value></data>
+  <data name="UI_Battery_FullIn" xml:space="preserve"><value>voll in ca. {0}</value></data>
+  <data name="UI_Battery_Header" xml:space="preserve"><value>AKKU</value></data>
+  <data name="UI_Battery_HealthLine" xml:space="preserve"><value>Gesundheit {0} % · {1} Zyklen · {2}/{3} Wh</value></data>
+  <data name="UI_Battery_NotCharging" xml:space="preserve"><value>lädt nicht · {0}</value></data>
+  <data name="UI_Battery_NotFound" xml:space="preserve"><value>Kein Akku gefunden</value></data>
+  <data name="UI_Battery_OnAc" xml:space="preserve"><value>Netzbetrieb</value></data>
+  <data name="UI_Battery_TimeLeft" xml:space="preserve"><value>noch ca. {0}</value></data>
+  <data name="UI_Caption_Brightness" xml:space="preserve"><value>HELLIGKEIT</value></data>
+  <data name="UI_Caption_ChargeMode" xml:space="preserve"><value>LADEMODUS</value></data>
+  <data name="UI_Caption_Display" xml:space="preserve"><value>DISPLAY</value></data>
+  <data name="UI_Caption_KeyboardLight" xml:space="preserve"><value>TASTATURLICHT</value></data>
+  <data name="UI_Caption_PowerMode" xml:space="preserve"><value>LEISTUNGSMODUS</value></data>
+  <data name="UI_Caption_TimeRange" xml:space="preserve"><value>ZEITRAUM</value></data>
+  <data name="UI_Caption_Update" xml:space="preserve"><value>AKTUALISIERUNG</value></data>
+  <data name="UI_Charge_Conservation" xml:space="preserve"><value>Schonen</value></data>
+  <data name="UI_Charge_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="UI_Charge_Note" xml:space="preserve"><value>Schonen hält ~80 %</value></data>
+  <data name="UI_Charge_Rapid" xml:space="preserve"><value>Schnell</value></data>
+  <data name="UI_ChargeMode_Conservation" xml:space="preserve"><value>Schonmodus</value></data>
+  <data name="UI_ChargeMode_Normal" xml:space="preserve"><value>Normal</value></data>
+  <data name="UI_ChargeMode_Rapid" xml:space="preserve"><value>Schnellladen</value></data>
+  <data name="UI_Chart_AgoHours" xml:space="preserve"><value>vor {0}:{1} h</value></data>
+  <data name="UI_Chart_AgoMinutes" xml:space="preserve"><value>vor {0}:{1} min</value></data>
+  <data name="UI_Chart_AgoSeconds" xml:space="preserve"><value>vor {0} s</value></data>
+  <data name="UI_Chart_Collecting" xml:space="preserve"><value>Sammle Messwerte …</value></data>
+  <data name="UI_Chart_MemTitle" xml:space="preserve"><value>Arbeitsspeicher</value></data>
+  <data name="UI_Chart_MinuteAverageSuffix" xml:space="preserve"><value> · Ø 1 min</value></data>
+  <data name="UI_Chart_NoDataMinutes" xml:space="preserve"><value>Noch keine Daten in diesem Zeitraum – der Verlauf füllt sich minütlich</value></data>
+  <data name="UI_Chart_Now" xml:space="preserve"><value>jetzt</value></data>
+  <data name="UI_Chart_PowerTitle" xml:space="preserve"><value>Leistungsaufnahme</value></data>
+  <data name="UI_Chart_SubBatteryPower" xml:space="preserve"><value>Chip · gesamt aus Akku {0} W</value></data>
+  <data name="UI_Chart_SubChipPower" xml:space="preserve"><value>Chip-Leistung (SoC + RAM)</value></data>
+  <data name="UI_Chart_TempTitle" xml:space="preserve"><value>Temperatur</value></data>
+  <data name="UI_Chart_UtilTitle" xml:space="preserve"><value>Auslastung</value></data>
+  <data name="UI_KbdItem_Auto" xml:space="preserve"><value>Auto</value></data>
+  <data name="UI_KbdItem_Off" xml:space="preserve"><value>Aus</value></data>
+  <data name="UI_KbdItem_On" xml:space="preserve"><value>An</value></data>
+  <data name="UI_KbdName_Auto" xml:space="preserve"><value>auto</value></data>
+  <data name="UI_KbdName_High" xml:space="preserve"><value>hoch</value></data>
+  <data name="UI_KbdName_Low" xml:space="preserve"><value>niedrig</value></data>
+  <data name="UI_KbdName_Off" xml:space="preserve"><value>aus</value></data>
+  <data name="UI_KbdName_On" xml:space="preserve"><value>an</value></data>
+  <data name="UI_Mem_Sub" xml:space="preserve"><value>von {0} GB ({1} %) · Commit {2}/{3} GB · Auslagerung {4} %</value></data>
+  <data name="UI_Mode_Balanced" xml:space="preserve"><value>Intelligent</value></data>
+  <data name="UI_Mode_Note" xml:space="preserve"><value>auch per Fn+Q</value></data>
+  <data name="UI_Mode_Performance" xml:space="preserve"><value>Extrem</value></data>
+  <data name="UI_Mode_Quiet" xml:space="preserve"><value>Akku sparen</value></data>
+  <data name="UI_PowerOverlay_Balanced" xml:space="preserve"><value>Ausgeglichen</value></data>
+  <data name="UI_PowerOverlay_BestEfficiency" xml:space="preserve"><value>Beste Energieeffizienz</value></data>
+  <data name="UI_PowerOverlay_BestPerformance" xml:space="preserve"><value>Beste Leistung</value></data>
+  <data name="UI_PowerOverlay_BetterPerformance" xml:space="preserve"><value>Bessere Leistung</value></data>
+  <data name="UI_Procs_AdminNote" xml:space="preserve"><value>Windows speichert den Verbrauch je App. Zum Auslesen sind einmal Admin-Rechte nötig (UAC).</value></data>
+  <data name="UI_Procs_AvgPower" xml:space="preserve"><value> · Ø {0} W</value></data>
+  <data name="UI_Procs_ChipMeasured" xml:space="preserve"><value>Chip gemessen: {0} Wh</value></data>
+  <data name="UI_Procs_ColDisplay" xml:space="preserve"><value>Display</value></data>
+  <data name="UI_Procs_ColName" xml:space="preserve"><value>NAME</value></data>
+  <data name="UI_Procs_ColNet" xml:space="preserve"><value>Netz</value></data>
+  <data name="UI_Procs_ColWatt" xml:space="preserve"><value>≈ Watt</value></data>
+  <data name="UI_Procs_Header" xml:space="preserve"><value>PROGRAMME</value></data>
+  <data name="UI_Procs_IdleHint" xml:space="preserve"><value>Klicken, um die Energiedaten der letzten 24 h zu laden</value></data>
+  <data name="UI_Procs_LoadError" xml:space="preserve"><value>Fehler: {0} – klicken für neuen Versuch</value></data>
+  <data name="UI_Procs_Loading" xml:space="preserve"><value>Lese Windows-Energiedaten …</value></data>
+  <data name="UI_Procs_Reload" xml:space="preserve"><value>neu laden</value></data>
+  <data name="UI_Procs_Tab24h" xml:space="preserve"><value>24 h</value></data>
+  <data name="UI_Procs_TabLive" xml:space="preserve"><value>Live</value></data>
+  <data name="UI_Procs_Title24h" xml:space="preserve"><value>Verbrauch der letzten 24 Stunden</value></data>
+  <data name="UI_Procs_TitleLive" xml:space="preserve"><value>Wer gerade Strom zieht</value></data>
+  <data name="UI_Procs_WattFootnote" xml:space="preserve"><value>≈ Watt: gemessene Kern-/GPU-Leistung, anteilig nach Auslastung verteilt</value></data>
+  <data name="UI_Range_15m" xml:space="preserve"><value>15 min</value></data>
+  <data name="UI_Range_1h" xml:space="preserve"><value>1 h</value></data>
+  <data name="UI_Range_1m" xml:space="preserve"><value>1 min</value></data>
+  <data name="UI_Range_24h" xml:space="preserve"><value>24 h</value></data>
+  <data name="UI_Range_5m" xml:space="preserve"><value>5 min</value></data>
+  <data name="UI_Range_6h" xml:space="preserve"><value>6 h</value></data>
+  <data name="UI_Rate_05" xml:space="preserve"><value>0,5 s</value></data>
+  <data name="UI_Rate_1" xml:space="preserve"><value>1 s</value></data>
+  <data name="UI_Rate_2" xml:space="preserve"><value>2 s</value></data>
+  <data name="UI_Rate_5" xml:space="preserve"><value>5 s</value></data>
+  <data name="UI_Series_Battery" xml:space="preserve"><value>Akku</value></data>
+  <data name="UI_Series_Chip" xml:space="preserve"><value>Chip</value></data>
+  <data name="UI_Series_Commit" xml:space="preserve"><value>Commit</value></data>
+  <data name="UI_Series_Cores" xml:space="preserve"><value>Kerne</value></data>
+  <data name="UI_Series_PageFile" xml:space="preserve"><value>Auslagerungsdatei</value></data>
+  <data name="UI_Series_Paging" xml:space="preserve"><value>Paging</value></data>
+  <data name="UI_Series_SocRest" xml:space="preserve"><value>SoC-Rest</value></data>
+  <data name="UI_Series_Used" xml:space="preserve"><value>Belegt</value></data>
+  <data name="UI_Temp_Cool" xml:space="preserve"><value>kühl</value></data>
+  <data name="UI_Temp_Hot" xml:space="preserve"><value>heiß</value></data>
+  <data name="UI_Temp_Warm" xml:space="preserve"><value>warm</value></data>
+  <data name="UI_Toggle_AdminHint" xml:space="preserve"><value>Admin-Freigabe</value></data>
+  <data name="UI_Toggle_Autostart" xml:space="preserve"><value>Mit Windows starten</value></data>
+  <data name="UI_Toggle_AutostartHint" xml:space="preserve"><value>im Tray</value></data>
+  <data name="UI_Toggle_Busy" xml:space="preserve"><value>wird geändert …</value></data>
+  <data name="UI_Toggle_FnLockHint" xml:space="preserve"><value>F1–F12 ohne Fn</value></data>
+  <data name="UI_Toggle_Pad" xml:space="preserve"><value>Touchpad</value></data>
+  <data name="UI_Toggle_Pen" xml:space="preserve"><value>Stift</value></data>
+  <data name="UI_Toggle_Touch" xml:space="preserve"><value>Touchscreen</value></data>
+  <data name="UI_Toggle_Turbo" xml:space="preserve"><value>CPU-Turbo auf Akku</value></data>
+  <data name="UI_Toggle_TurboHint" xml:space="preserve"><value>aus = deutlich sparsamer</value></data>
+  <data name="UI_Toggle_Usb" xml:space="preserve"><value>USB-Laden</value></data>
+  <data name="UI_Toggle_UsbHint" xml:space="preserve"><value>wenn aus / im Standby</value></data>
+  <data name="Tray_Charge_Conservation" xml:space="preserve"><value>Laden: Schonen (~80 %)</value></data>
+  <data name="Tray_Charge_Normal" xml:space="preserve"><value>Laden: Normal</value></data>
+  <data name="Tray_Charge_Rapid" xml:space="preserve"><value>Laden: Schnell</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Beenden</value></data>
+  <data name="Tray_Mode_Balanced" xml:space="preserve"><value>Intelligent</value></data>
+  <data name="Tray_Mode_Performance" xml:space="preserve"><value>Extreme Leistung</value></data>
+  <data name="Tray_Mode_Quiet" xml:space="preserve"><value>Akku sparen</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Yoga Panel öffnen</value></data>
+  <data name="Tray_Tooltip_Battery" xml:space="preserve"><value> · Akku {0} %</value></data>
+  <data name="Tray_Tooltip_Charging" xml:space="preserve"><value> lädt</value></data>
+  <data name="Tray_Tooltip_Chip" xml:space="preserve"><value>Yoga · Chip {0} W</value></data>
+  <data name="Tray_Tooltip_Discharging" xml:space="preserve"><value> ({0} W)</value></data>
+  <data name="Dialog_AdminDenied" xml:space="preserve"><value>Admin-Freigabe abgelehnt</value></data>
+  <data name="Dialog_NoData" xml:space="preserve"><value>keine Daten</value></data>
+  <data name="Dialog_YogaExeMissing" xml:space="preserve"><value>yoga.exe fehlt neben YogaPanel.exe</value></data>
+  <data name="Dialog_YogaExeMissingShort" xml:space="preserve"><value>yoga.exe fehlt</value></data>
+  <data name="Error_AutoNotSupported" xml:space="preserve"><value>Auto wird nicht unterstützt</value></data>
+  <data name="Error_BoostUsage" xml:space="preserve"><value>an | aus | aggressiv | effizient</value></data>
+  <data name="Error_BrightnessRange" xml:space="preserve"><value>Wert 0–100</value></data>
+  <data name="Error_ChargeUsage" xml:space="preserve"><value>normal | schonen | schnell</value></data>
+  <data name="Error_CpuMaxRange" xml:space="preserve"><value>Wert 5–100</value></data>
+  <data name="Error_DisplayRateRejected" xml:space="preserve"><value>Bildwiederholrate {0} Hz abgelehnt (Code {1})</value></data>
+  <data name="Error_HzNotAvailable" xml:space="preserve"><value>{0} Hz nicht verfügbar ({1})</value></data>
+  <data name="Error_HzUsage" xml:space="preserve"><value>Zahl, min oder max</value></data>
+  <data name="Error_KbdUsage" xml:space="preserve"><value>aus | niedrig | hoch</value></data>
+  <data name="Error_LenovoDriverUnavailable" xml:space="preserve"><value>Lenovo-Treiber (EnergyDrv) nicht erreichbar</value></data>
+  <data name="Error_ModeUnknown" xml:space="preserve"><value>Modus unbekannt: {0} (spar | auto | max)</value></data>
+  <data name="Error_NoDisplay" xml:space="preserve"><value>Kein Display gefunden</value></data>
+  <data name="Error_NoKeyboardBacklight" xml:space="preserve"><value>Keine steuerbare Tastaturbeleuchtung gefunden.</value></data>
+  <data name="Error_OnOffExpected" xml:space="preserve"><value>an | aus erwartet</value></data>
+  <data name="Error_PlanNotFound" xml:space="preserve"><value>Plan nicht gefunden: {0}</value></data>
+  <data name="Error_Prefix" xml:space="preserve"><value>Fehler: </value></data>
+  <data name="Error_SrumNoData" xml:space="preserve"><value>powercfg /srumutil hat keine Daten geliefert</value></data>
+  <data name="Error_UnknownSrumFormat" xml:space="preserve"><value>Unbekanntes SRUM-Format</value></data>
+  <data name="Error_WinModeUsage" xml:space="preserve"><value>effizienz | ausgeglichen | leistung</value></data>
+</root>
