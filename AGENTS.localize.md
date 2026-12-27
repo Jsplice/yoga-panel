@@ -1,4 +1,4 @@
-# AGENTS.md
+# AGENTS.localize.md
 
 本次任务为本地化任务。
 
