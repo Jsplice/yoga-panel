@@ -23,6 +23,7 @@ namespace YogaTool.Panel
         [STAThread]
         static void Main(string[] args)
         {
+            Lang.Apply(Lang.ForUi());
             bool created;
             var mutex = new Mutex(true, "Local\\YogaPanel.Single", out created);
             var showEvt = new EventWaitHandle(false, EventResetMode.AutoReset, "Local\\YogaPanel.Show");
@@ -99,6 +100,7 @@ namespace YogaTool.Panel
 
         public MainForm(bool hidden)
         {
+            Lang.Apply(Lang.ForUi());
             startHidden = hidden;
             uiVisible = !hidden;
             string model = Model();
@@ -116,43 +118,43 @@ namespace YogaTool.Panel
             DoubleBuffered = true;
 
             // Diagramme
-            power.Title = "Leistungsaufnahme"; power.H = hist; power.Unit = "W"; power.MinMax = 5;
+            power.Title = L.Get("UI_Chart_PowerTitle"); power.H = hist; power.Unit = "W"; power.MinMax = 5;
             power.PlotTop = 98; power.SubBelow = true;
-            power.Series.Add(new Series("Kerne", History.Cores, Th.Violet) { Stack = true });
+            power.Series.Add(new Series(L.Get("UI_Series_Cores"), History.Cores, Th.Violet) { Stack = true });
             power.Series.Add(new Series("GPU", History.GpuW, Th.Cyan) { Stack = true });
-            power.Series.Add(new Series("SoC-Rest", History.Rest, Th.Slate) { Stack = true });
+            power.Series.Add(new Series(L.Get("UI_Series_SocRest"), History.Rest, Th.Slate) { Stack = true });
             power.Series.Add(new Series("RAM", History.Dram, Th.Orange) { Stack = true });
-            power.Series.Add(new Series("Akku", History.BatW, Th.Yellow) { Dashed = true, Fill = false });
-            util.Title = "Auslastung"; util.H = hist; util.Unit = "%"; util.FixedMax = 100; util.Decimals = 0;
+            power.Series.Add(new Series(L.Get("UI_Series_Battery"), History.BatW, Th.Yellow) { Dashed = true, Fill = false });
+            util.Title = L.Get("UI_Chart_UtilTitle"); util.H = hist; util.Unit = "%"; util.FixedMax = 100; util.Decimals = 0;
             util.Series.Add(new Series("CPU", History.Cpu, Th.Violet));
             util.Series.Add(new Series("GPU", History.GpuU, Th.Cyan));
-            temp.Title = "Temperatur"; temp.H = hist; temp.Unit = "°C"; temp.MinMax = 60; temp.Decimals = 0;
-            temp.Series.Add(new Series("Chip", History.Temp, Th.Pink));
+            temp.Title = L.Get("UI_Chart_TempTitle"); temp.H = hist; temp.Unit = "°C"; temp.MinMax = 60; temp.Decimals = 0;
+            temp.Series.Add(new Series(L.Get("UI_Series_Chip"), History.Temp, Th.Pink));
             util.SubBelow = temp.SubBelow = mem.SubBelow = true;
             util.PlotTop = temp.PlotTop = mem.PlotTop = 98;
             // RAM in GB, Skala 0 … ermittelter Gesamt-RAM; Paging als eigener Balkenstreifen
             double mt, mu, cu, cl;
             Mem.Read(out mt, out mu, out cu, out cl);
-            mem.Title = "Arbeitsspeicher"; mem.H = hist; mem.Unit = "GB"; mem.Decimals = 1;
+            mem.Title = L.Get("UI_Chart_MemTitle"); mem.H = hist; mem.Unit = "GB"; mem.Decimals = 1;
             mem.FixedMax = double.IsNaN(mt) ? 16 : (float)mt; mem.TickStep = mt > 24 ? 8 : 4;
-            mem.Series.Add(new Series("Belegt", History.MemGB, Th.Green));
+            mem.Series.Add(new Series(L.Get("UI_Series_Used"), History.MemGB, Th.Green));
             mem.Series.Add(new Series("RAM", History.MemPct, Th.Green) { Hidden = true, Unit = "%", Decimals = 0 });
-            mem.Series.Add(new Series("Commit", History.CommitPct, Th.Yellow) { Hidden = true, Unit = "%", Decimals = 0 });
-            mem.Series.Add(new Series("Auslagerungsdatei", History.PageFilePct, Th.Pink) { Hidden = true, Unit = "%", Decimals = 0 });
-            mem.Series.Add(new Series("Paging", History.PagingMB, Th.Pink) { Strip = true, Unit = "MB/s", Decimals = 1 });
+            mem.Series.Add(new Series(L.Get("UI_Series_Commit"), History.CommitPct, Th.Yellow) { Hidden = true, Unit = "%", Decimals = 0 });
+            mem.Series.Add(new Series(L.Get("UI_Series_PageFile"), History.PageFilePct, Th.Pink) { Hidden = true, Unit = "%", Decimals = 0 });
+            mem.Series.Add(new Series(L.Get("UI_Series_Paging"), History.PagingMB, Th.Pink) { Strip = true, Unit = "MB/s", Decimals = 1 });
 
             Func<double> range = () => RangeSec[Math.Max(0, Math.Min(RangeSec.Length - 1, segRange.Selected))];
             power.Range = util.Range = temp.Range = mem.Range = range;
 
-            segRange.Caption = "ZEITRAUM";
-            segRange.Items = new[] { "1 min", "5 min", "15 min", "1 h", "6 h", "24 h" };
+            segRange.Caption = L.Get("UI_Caption_TimeRange");
+            segRange.Items = new[] { L.Get("UI_Range_1m"), L.Get("UI_Range_5m"), L.Get("UI_Range_15m"), L.Get("UI_Range_1h"), L.Get("UI_Range_6h"), L.Get("UI_Range_24h") };
             segRange.Selected = Math.Max(0, Math.Min(RangeSec.Length - 1, ReadSetting("Range", 1))); segRange.BackColor = Th.Bg;
             segRange.Accents = Enumerable.Repeat(Th.Slate, 6).ToArray();
             segRange.Changed += i => { WriteSetting("Range", i); power.Invalidate(); util.Invalidate(); temp.Invalidate(); mem.Invalidate(); };
             toolbar.Controls.Add(segRange);
 
-            segRate.Caption = "AKTUALISIERUNG";
-            segRate.Items = new[] { "0,5 s", "1 s", "2 s", "5 s" };
+            segRate.Caption = L.Get("UI_Caption_Update");
+            segRate.Items = new[] { L.Get("UI_Rate_05"), L.Get("UI_Rate_1"), L.Get("UI_Rate_2"), L.Get("UI_Rate_5") };
             segRate.Selected = Math.Max(0, Array.IndexOf(RateMs, ReadSetting("IntervalMs", 1000)));
             intervalMs = RateMs[segRate.Selected]; hist.IntervalSec = intervalMs / 1000.0;
             segRate.BackColor = Th.Bg; segRate.Accents = Enumerable.Repeat(Th.Slate, 4).ToArray();
@@ -167,29 +169,29 @@ namespace YogaTool.Panel
             Application.ApplicationExit += (s, e) => hist.Save(histFile);
 
             // Steuerung
-            segMode.Caption = "LEISTUNGSMODUS"; segMode.Note = "auch per Fn+Q";
-            segMode.Items = new[] { "Akku sparen", "Intelligent", "Extrem" }; segMode.Accents = new[] { Th.Green, Th.Violet, Th.Orange };
+            segMode.Caption = L.Get("UI_Caption_PowerMode"); segMode.Note = L.Get("UI_Mode_Note");
+            segMode.Items = new[] { L.Get("UI_Mode_Quiet"), L.Get("UI_Mode_Balanced"), L.Get("UI_Mode_Performance") }; segMode.Accents = new[] { Th.Green, Th.Violet, Th.Orange };
             segMode.Changed += i => Act(() => SetMode(i == 0 ? PerfMode.Quiet : i == 1 ? PerfMode.Balanced : PerfMode.Performance));
-            segCharge.Caption = "LADEMODUS"; segCharge.Note = "Schonen hält ~80 %";
-            segCharge.Items = new[] { "Normal", "Schonen", "Schnell" }; segCharge.Accents = new[] { Th.Violet, Th.Green, Th.Orange };
+            segCharge.Caption = L.Get("UI_Caption_ChargeMode"); segCharge.Note = L.Get("UI_Charge_Note");
+            segCharge.Items = new[] { L.Get("UI_Charge_Normal"), L.Get("UI_Charge_Conservation"), L.Get("UI_Charge_Rapid") }; segCharge.Accents = new[] { Th.Violet, Th.Green, Th.Orange };
             segCharge.Changed += i => Act(() => Lenovo.SetChargeMode(i == 0 ? ChargeMode.Normal : i == 1 ? ChargeMode.Conservation : ChargeMode.Rapid));
-            segHz.Caption = "DISPLAY"; segHz.Accents = new[] { Th.Cyan, Th.Cyan, Th.Cyan, Th.Cyan };
+            segHz.Caption = L.Get("UI_Caption_Display"); segHz.Accents = new[] { Th.Cyan, Th.Cyan, Th.Cyan, Th.Cyan };
             segHz.Changed += i => { var rates = HzChoices(); if (i < rates.Count) { int hz = rates[i]; string dev = hw.Dev; Act(() => Display.SetRate(dev, hz)); } };
-            segKbd.Caption = "TASTATURLICHT"; segKbd.Accents = new[] { Th.Yellow, Th.Yellow, Th.Yellow, Th.Yellow };
+            segKbd.Caption = L.Get("UI_Caption_KeyboardLight"); segKbd.Accents = new[] { Th.Yellow, Th.Yellow, Th.Yellow, Th.Yellow };
             segKbd.Changed += i => { int t = hw.KbdType; Act(() => Lenovo.SetKbd(t, i)); };
-            bright.Caption = "HELLIGKEIT";
+            bright.Caption = L.Get("UI_Caption_Brightness");
             bright.Committed += v => ThreadPool.QueueUserWorkItem(_ => { try { SetBrightness(v); } catch { } });
-            tFn.Label = "Fn-Lock"; tFn.Hint = "F1–F12 ohne Fn"; tFn.Changed += v => Act(() => Lenovo.SetFnLock(v));
-            tUsb.Label = "USB-Laden"; tUsb.Hint = "wenn aus / im Standby"; tUsb.Changed += v => Act(() => Lenovo.SetUsbCharge(v));
-            tTouch.Label = "Touchscreen"; tTouch.Changed += v => Cli(tTouch, "touch", v);
-            tPen.Label = "Stift"; tPen.Changed += v => Cli(tPen, "stift", v);
-            tPad.Label = "Touchpad"; tPad.Changed += v => Cli(tPad, "touchpad", v);
-            tTurbo.Label = "CPU-Turbo auf Akku"; tTurbo.Hint = "aus = deutlich sparsamer";
+            tFn.Label = "Fn-Lock"; tFn.Hint = L.Get("UI_Toggle_FnLockHint"); tFn.Changed += v => Act(() => Lenovo.SetFnLock(v));
+            tUsb.Label = L.Get("UI_Toggle_Usb"); tUsb.Hint = L.Get("UI_Toggle_UsbHint"); tUsb.Changed += v => Act(() => Lenovo.SetUsbCharge(v));
+            tTouch.Label = L.Get("UI_Toggle_Touch"); tTouch.Changed += v => Cli(tTouch, "touch", v);
+            tPen.Label = L.Get("UI_Toggle_Pen"); tPen.Changed += v => Cli(tPen, "pen", v);
+            tPad.Label = L.Get("UI_Toggle_Pad"); tPad.Changed += v => Cli(tPad, "touchpad", v);
+            tTurbo.Label = L.Get("UI_Toggle_Turbo"); tTurbo.Hint = L.Get("UI_Toggle_TurboHint");
             tTurbo.Changed += v => Act(() => WinPower.WriteValue(WinPower.SetBoost, false, v ? 2u : 0u));
-            tAuto.Label = "Mit Windows starten"; tAuto.Hint = "im Tray"; tAuto.Accent = Th.Slate;
+            tAuto.Label = L.Get("UI_Toggle_Autostart"); tAuto.Hint = L.Get("UI_Toggle_AutostartHint"); tAuto.Accent = Th.Slate;
             tAuto.On = AutostartOn(); tAuto.Changed += SetAutostart;
             foreach (Control c in new Control[] { segMode, segCharge, segHz, segKbd, bright, tFn, tUsb, tTouch, tPen, tPad, tTurbo, tAuto }) ctrl.Controls.Add(c);
-            foreach (var t in new[] { tTouch, tPen, tPad }) t.Hint = "Admin-Freigabe";
+            foreach (var t in new[] { tTouch, tPen, tPad }) t.Hint = L.Get("UI_Toggle_AdminHint");
 
             procs.TabChanged += i => { if (i == 1 && procs.AppsState == "idle") LoadApps(); };
             procs.LoadApps += LoadApps;
@@ -373,16 +375,16 @@ namespace YogaTool.Panel
             if (t.V != null)
             {
                 power.Big = Fmt.N(t.Pkg, 1) + " W";
-                power.Sub = t.Bat != null && t.Bat.Discharging ? "Chip · gesamt aus Akku " + Fmt.N(-t.Bat.Rate / 1000.0, 1) + " W" : "Chip-Leistung (SoC + RAM)";
+                power.Sub = t.Bat != null && t.Bat.Discharging ? L.F("UI_Chart_SubBatteryPower", Fmt.N(-t.Bat.Rate / 1000.0, 1)) : L.Get("UI_Chart_SubChipPower");
                 util.Big = Fmt.N(t.Cpu, 0) + " %"; util.Sub = Fmt.N(t.GHz, 1) + " GHz";
                 temp.Big = Fmt.N(t.Temp, 0) + " °C";
                 temp.BigColor = t.Temp >= 90 ? Th.Red : t.Temp >= 75 ? Th.Yellow : Th.Text;
-                temp.Sub = t.Temp >= 90 ? "heiß" : t.Temp >= 75 ? "warm" : "kühl";
+                temp.Sub = t.Temp >= 90 ? L.Get("UI_Temp_Hot") : t.Temp >= 75 ? L.Get("UI_Temp_Warm") : L.Get("UI_Temp_Cool");
                 double memPct = t.MemUsed / t.MemTotal * 100;
                 mem.Big = Fmt.N(t.MemUsed, 1) + " GB";
                 mem.BigColor = memPct >= 90 ? Th.Red : memPct >= 80 ? Th.Yellow : Th.Text;
                 if (!double.IsNaN(t.MemTotal)) mem.FixedMax = (float)t.MemTotal;
-                mem.Sub = "von " + Fmt.N(t.MemTotal, 1) + " GB (" + Fmt.N(memPct, 0) + " %) · Commit " + Fmt.N(t.Commit, 0) + "/" + Fmt.N(t.CommitLimit, 0) + " GB · Auslagerung " + Fmt.N(t.PageFile, 0) + " %";
+                mem.Sub = L.F("UI_Mem_Sub", Fmt.N(t.MemTotal, 1), Fmt.N(memPct, 0), Fmt.N(t.Commit, 0), Fmt.N(t.CommitLimit, 0), Fmt.N(t.PageFile, 0));
                 if (t.Rows != null) procs.Rows = t.Rows;
             }
             bat.B = t.Bat;
@@ -396,14 +398,14 @@ namespace YogaTool.Panel
             segMode.Enabled = segCharge.Enabled = d;
             segMode.Selected = hw.Mode == PerfMode.Quiet ? 0 : hw.Mode == PerfMode.Balanced ? 1 : hw.Mode == PerfMode.Performance ? 2 : -1;
             segCharge.Selected = hw.Charge == ChargeMode.Normal ? 0 : hw.Charge == ChargeMode.Conservation ? 1 : hw.Charge == ChargeMode.Rapid ? 2 : -1;
-            bat.ChargeMode = hw.Charge == ChargeMode.Conservation ? "Schonmodus" : hw.Charge == ChargeMode.Rapid ? "Schnellladen" : "Normal";
+            bat.ChargeMode = hw.Charge == ChargeMode.Conservation ? L.Get("UI_ChargeMode_Conservation") : hw.Charge == ChargeMode.Rapid ? L.Get("UI_ChargeMode_Rapid") : L.Get("UI_ChargeMode_Normal");
             var rates = HzChoices();
             segHz.Items = rates.Select(r => r + " Hz").ToArray();
             segHz.Selected = rates.IndexOf(hw.Hz);
             segHz.Note = hw.Hz > 0 && segHz.Selected < 0 ? hw.Hz + " Hz" : "";
-            if (hw.KbdType == 3) segKbd.Items = new[] { "Aus", "1", "2", "Auto" };
-            else if (hw.KbdType == 2) segKbd.Items = new[] { "Aus", "1", "2" };
-            else if (hw.KbdType == 1) segKbd.Items = new[] { "Aus", "An" };
+            if (hw.KbdType == 3) segKbd.Items = new[] { L.Get("UI_KbdItem_Off"), "1", "2", L.Get("UI_KbdItem_Auto") };
+            else if (hw.KbdType == 2) segKbd.Items = new[] { L.Get("UI_KbdItem_Off"), "1", "2" };
+            else if (hw.KbdType == 1) segKbd.Items = new[] { L.Get("UI_KbdItem_Off"), L.Get("UI_KbdItem_On") };
             else segKbd.Items = new string[0];
             segKbd.Enabled = hw.KbdType > 0; segKbd.Selected = hw.Kbd;
             if (hw.Bright >= 0 && !bright.Dragging) bright.Value = hw.Bright;
@@ -457,13 +459,13 @@ namespace YogaTool.Panel
         // Touch & Co. brauchen Admin: yoga.exe übernimmt die UAC-Abfrage.
         void Cli(Toggle t, string what, bool on)
         {
-            if (!File.Exists(yogaExe)) { t.On = !on; tray.ShowBalloonTip(3000, "Yoga Panel", "yoga.exe fehlt neben YogaPanel.exe", ToolTipIcon.Warning); return; }
+            if (!File.Exists(yogaExe)) { t.On = !on; tray.ShowBalloonTip(3000, "Yoga Panel", L.Get("Dialog_YogaExeMissing"), ToolTipIcon.Warning); return; }
             t.Busy = true; t.Invalidate();
             ThreadPool.QueueUserWorkItem(_ =>
             {
                 try
                 {
-                    var psi = new ProcessStartInfo(yogaExe, what + (on ? " an" : " aus")) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, StandardOutputEncoding = Encoding.UTF8 };
+                    var psi = new ProcessStartInfo(yogaExe, what + (on ? " on" : " off")) { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, StandardOutputEncoding = Encoding.UTF8 };
                     using (var p = Process.Start(psi)) { p.StandardOutput.ReadToEnd(); p.WaitForExit(); }
                 }
                 catch { }
@@ -474,7 +476,7 @@ namespace YogaTool.Panel
         void LoadApps()
         {
             if (procs.AppsState == "loading") return;
-            if (!File.Exists(yogaExe)) { procs.AppsState = "error"; procs.AppsError = "yoga.exe fehlt"; procs.Invalidate(); return; }
+            if (!File.Exists(yogaExe)) { procs.AppsState = "error"; procs.AppsError = L.Get("Dialog_YogaExeMissingShort"); procs.Invalidate(); return; }
             procs.AppsState = "loading"; procs.Invalidate();
             ThreadPool.QueueUserWorkItem(_ =>
             {
@@ -493,7 +495,7 @@ namespace YogaTool.Panel
                         else if (f[0] == "APP" && f.Length >= 8)
                             list.Add(new AppEnergy { Name = f[1], Wh = double.Parse(f[2], inv), Cpu = double.Parse(f[3], inv), Disp = double.Parse(f[4], inv), Net = double.Parse(f[5], inv), Disk = double.Parse(f[6], inv), Rest = double.Parse(f[7], inv) });
                     }
-                    if (list.Count == 0) err = code == 2 ? "Admin-Freigabe abgelehnt" : "keine Daten";
+                    if (list.Count == 0) err = code == 2 ? L.Get("Dialog_AdminDenied") : L.Get("Dialog_NoData");
                 }
                 catch (Exception e) { err = e.Message; }
                 BeginInvoke((Action)(() =>
@@ -543,10 +545,10 @@ namespace YogaTool.Panel
             var menu = new ContextMenuStrip { Renderer = new ToolStripProfessionalRenderer(new DarkColors()), ShowImageMargin = false, ShowCheckMargin = true };
             menu.Font = Th.F(9.5f);
             Func<string, EventHandler, ToolStripMenuItem> item = (s, h) => { var it = new ToolStripMenuItem(s, null, h) { ForeColor = Th.Text }; return it; };
-            var open = item("Yoga Panel öffnen", (s, e) => ShowFromTray()); open.Font = Th.Semi(9.5f);
+            var open = item(L.Get("Tray_Open"), (s, e) => ShowFromTray()); open.Font = Th.Semi(9.5f);
             menu.Items.Add(open);
             menu.Items.Add(new ToolStripSeparator());
-            string[] modes = { "Akku sparen", "Intelligent", "Extreme Leistung" };
+            string[] modes = { L.Get("Tray_Mode_Quiet"), L.Get("Tray_Mode_Balanced"), L.Get("Tray_Mode_Performance") };
             for (int i = 0; i < 3; i++)
             {
                 int k = i;
@@ -554,7 +556,7 @@ namespace YogaTool.Panel
                 menu.Items.Add(trayModes[i]);
             }
             menu.Items.Add(new ToolStripSeparator());
-            string[] ch = { "Laden: Normal", "Laden: Schonen (~80 %)", "Laden: Schnell" };
+            string[] ch = { L.Get("Tray_Charge_Normal"), L.Get("Tray_Charge_Conservation"), L.Get("Tray_Charge_Rapid") };
             for (int i = 0; i < 3; i++)
             {
                 int k = i;
@@ -562,7 +564,7 @@ namespace YogaTool.Panel
                 menu.Items.Add(trayCharge[i]);
             }
             menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add(item("Beenden", (s, e) => { quitting = true; tray.Visible = false; Application.Exit(); }));
+            menu.Items.Add(item(L.Get("Tray_Exit"), (s, e) => { quitting = true; tray.Visible = false; Application.Exit(); }));
             tray.ContextMenuStrip = menu;
             tray.Text = "Yoga Panel";
             tray.Icon = Icon;
@@ -577,7 +579,7 @@ namespace YogaTool.Panel
             if (t.V == null) return;
             int size = SystemInformation.SmallIconSize.Width;
             Color c = hw.Mode == PerfMode.Quiet ? Th.Green : hw.Mode == PerfMode.Performance ? Th.Orange : Color.White;
-            string s = t.Pkg >= 9.95 ? ((int)Math.Round(t.Pkg)).ToString() : t.Pkg.ToString("0.0", Fmt.DE);
+            string s = t.Pkg >= 9.95 ? ((int)Math.Round(t.Pkg)).ToString() : t.Pkg.ToString("0.0", CultureInfo.CurrentCulture);
             using (var bmp = new Bitmap(size, size))
             {
                 using (var g = Graphics.FromImage(bmp))
@@ -604,8 +606,8 @@ namespace YogaTool.Panel
                 if (lastIcon != IntPtr.Zero) DestroyIcon(lastIcon);
                 lastIcon = hi;
             }
-            string bt = t.Bat != null && t.Bat.Present ? " · Akku " + Fmt.N(t.Bat.Percent, 0) + " %" + (t.Bat.Discharging ? " (" + Fmt.N(-t.Bat.Rate / 1000.0, 1) + " W)" : t.Bat.Charging ? " lädt" : "") : "";
-            string tip = "Yoga · Chip " + Fmt.N(t.Pkg, 1) + " W" + bt;
+            string bt = t.Bat != null && t.Bat.Present ? L.F("Tray_Tooltip_Battery", Fmt.N(t.Bat.Percent, 0)) + (t.Bat.Discharging ? L.F("Tray_Tooltip_Discharging", Fmt.N(-t.Bat.Rate / 1000.0, 1)) : t.Bat.Charging ? L.Get("Tray_Tooltip_Charging") : "") : "";
+            string tip = L.F("Tray_Tooltip_Chip", Fmt.N(t.Pkg, 1)) + bt;
             tray.Text = tip.Length > 63 ? tip.Substring(0, 63) : tip;
         }
 

@@ -12,8 +12,7 @@ namespace YogaTool.Panel
 {
     static class Fmt
     {
-        public static readonly CultureInfo DE = CultureInfo.GetCultureInfo("de-DE");
-        public static string N(double v, int d) { return double.IsNaN(v) ? "–" : v.ToString("N" + d, DE); }
+        public static string N(double v, int d) { return double.IsNaN(v) ? "–" : v.ToString("N" + d, CultureInfo.CurrentCulture); }
         public static string Dur(double sec)
         {
             if (sec <= 0 || double.IsNaN(sec) || double.IsInfinity(sec)) return "?";
@@ -175,10 +174,10 @@ namespace YogaTool.Panel
         }
         static string Ago(double sec)
         {
-            if (sec < 1.5) return "jetzt";
-            if (sec < 60) return "vor " + (int)sec + " s";
+            if (sec < 1.5) return L.Get("UI_Chart_Now");
+            if (sec < 60) return L.F("UI_Chart_AgoSeconds", (int)sec);
             var t = TimeSpan.FromSeconds(sec);
-            return t.TotalHours >= 1 ? "vor " + (int)t.TotalHours + ":" + t.Minutes.ToString("00") + " h" : "vor " + t.Minutes + ":" + t.Seconds.ToString("00") + " min";
+            return t.TotalHours >= 1 ? L.F("UI_Chart_AgoHours", (int)t.TotalHours, t.Minutes.ToString("00")) : L.F("UI_Chart_AgoMinutes", t.Minutes, t.Seconds.ToString("00"));
         }
 
         protected override void OnPaint(PaintEventArgs e)
@@ -260,7 +259,7 @@ namespace YogaTool.Panel
                 {
                     int y = pr.Bottom - (int)(pr.Height * v / max);
                     if (v > 0) g.DrawLine(pen, pr.Left, y, pr.Right, y);
-                    string lab = v.ToString(Math.Abs(v - Math.Round(v)) < 0.05 ? "0" : "0.#", Fmt.DE);
+                    string lab = v.ToString(Math.Abs(v - Math.Round(v)) < 0.05 ? "0" : "0.#", CultureInfo.CurrentCulture);
                     Th.TxtR(g, lab, Th.F(7.5f), Th.Dim, pr.Left - Th.P(8), y - Th.P(7));
                 }
             }
@@ -274,9 +273,9 @@ namespace YogaTool.Panel
                 Th.Txt(g, mid, Th.F(7.5f), Th.Dim, pr.Left + pr.Width / 2 - mw / 2, axisBottom + Th.P(6));
                 using (var pen = new Pen(Th.Faint, 1)) g.DrawLine(pen, pr.Left + pr.Width / 2, axisBottom, pr.Left + pr.Width / 2, axisBottom + Th.P(3));
             }
-            Th.TxtR(g, "jetzt", Th.F(7.5f), Th.Dim, pr.Right, axisBottom + Th.P(6));
+            Th.TxtR(g, L.Get("UI_Chart_Now"), Th.F(7.5f), Th.Dim, pr.Right, axisBottom + Th.P(6));
             if (stripS != null) DrawStrip(g, stripS, strip, pts, now, range);
-            if (pts.Count < 2) { Th.TxtC(g, History.UseMinutes(range) ? "Noch keine Daten in diesem Zeitraum – der Verlauf füllt sich minütlich" : "Sammle Messwerte …", Th.F(9f), Th.Dim, pr); return; }
+            if (pts.Count < 2) { Th.TxtC(g, History.UseMinutes(range) ? L.Get("UI_Chart_NoDataMinutes") : L.Get("UI_Chart_Collecting"), Th.F(9f), Th.Dim, pr); return; }
 
             Func<DateTime, float> X = t => (float)(pr.Right - (now - t).TotalSeconds / range * pr.Width);
             Func<float, float> Y = v => pr.Bottom - Math.Min(1.05f, v / max) * pr.Height;
@@ -388,7 +387,7 @@ namespace YogaTool.Panel
                         lines.Add(new KeyValuePair<Series, string>(s, FormatV(v, s)));
                     }
                     double ago = (now - hp.T).TotalSeconds;
-                    string head = hp.T.ToLocalTime().ToString(History.UseMinutes(range) ? "HH:mm" : "HH:mm:ss") + " · " + Ago(ago) + (History.UseMinutes(range) ? " · Ø 1 min" : "");
+                    string head = hp.T.ToLocalTime().ToString(History.UseMinutes(range) ? "HH:mm" : "HH:mm:ss") + " · " + Ago(ago) + (History.UseMinutes(range) ? L.Get("UI_Chart_MinuteAverageSuffix") : "");
                     int lh = Th.P(18), bw = Math.Max(Th.P(160), Th.W(g, head, Th.F(8f)) + Th.P(20)), bh = Th.P(14) + lh * (lines.Count + 1);
                     int bx = hx + Th.P(12) + bw > pr.Right ? (int)hx - Th.P(12) - bw : (int)hx + Th.P(12);
                     var box = new Rectangle(bx, pr.Top + Th.P(4), bw, bh);
@@ -418,7 +417,7 @@ namespace YogaTool.Panel
             using (var b = new SolidBrush(Th.A(Color.White, 6))) g.FillRectangle(b, r);
             using (var pen = new Pen(Th.Faint, 1)) g.DrawLine(pen, r.Left, r.Bottom, r.Right, r.Bottom);
             Th.Txt(g, s.Name.ToUpperInvariant(), Th.Semi(7f), Th.Dim, r.Left + Th.P(6), r.Top + Th.P(3));
-            string ml = smax.ToString(smax >= 10 ? "0" : "0.#", Fmt.DE);
+            string ml = smax.ToString(smax >= 10 ? "0" : "0.#", CultureInfo.CurrentCulture);
             Th.TxtR(g, ml, Th.F(7.5f), Th.Dim, r.Left - Th.P(8), r.Top - Th.P(2));
             Th.TxtR(g, s.Unit, Th.F(7f), Th.Dim, r.Left - Th.P(8), r.Top + Th.P(12));
             float prevX = float.NaN;
@@ -470,7 +469,7 @@ namespace YogaTool.Panel
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics; DrawCard(g);
-            if (B == null || !B.Present) { Th.TxtC(g, "Kein Akku gefunden", Th.F(10f), Th.Dim, ClientRectangle); return; }
+            if (B == null || !B.Present) { Th.TxtC(g, L.Get("UI_Battery_NotFound"), Th.F(10f), Th.Dim, ClientRectangle); return; }
             float pct = (float)Math.Max(0, Math.Min(100, B.Percent));
             if (shown < 0) shown = pct;
             int d = Height - Th.P(36);
@@ -484,18 +483,18 @@ namespace YogaTool.Panel
             Th.TxtC(g, Fmt.N(pct, 0) + "%", Th.F(15f, FontStyle.Bold), Th.Text, Rectangle.Round(r));
 
             int x = (int)r.Right + Th.P(22), y = Th.P(18);
-            Th.Txt(g, "AKKU", Th.Semi(8f), Th.Dim, x, y);
+            Th.Txt(g, L.Get("UI_Battery_Header"), Th.Semi(8f), Th.Dim, x, y);
             string state; Color sc = Th.Text;
-            if (B.Charging) { state = "Lädt · " + Fmt.N(B.Rate / 1000.0, 1) + " W"; sc = Th.Cyan; }
-            else if (B.Discharging) { state = "Entlädt · " + Fmt.N(-B.Rate / 1000.0, 1) + " W"; sc = Th.Yellow; }
-            else state = B.OnAc ? "Netzbetrieb" : "–";
+            if (B.Charging) { state = L.F("UI_Battery_Charging", Fmt.N(B.Rate / 1000.0, 1)); sc = Th.Cyan; }
+            else if (B.Discharging) { state = L.F("UI_Battery_Discharging", Fmt.N(-B.Rate / 1000.0, 1)); sc = Th.Yellow; }
+            else state = B.OnAc ? L.Get("UI_Battery_OnAc") : "–";
             Th.Txt(g, state, Th.Semi(12f), sc, x, y + Th.P(18));
             string eta = "";
-            if (B.Discharging && B.Rate < 0) eta = "noch ca. " + Fmt.Dur(B.Remaining * 3600.0 / -B.Rate);
-            else if (B.Charging && B.Rate > 0 && B.FullCharged > B.Remaining) eta = "voll in ca. " + Fmt.Dur((B.FullCharged - B.Remaining) * 3600.0 / B.Rate);
-            else if (B.OnAc) eta = "lädt nicht · " + ChargeMode;
+            if (B.Discharging && B.Rate < 0) eta = L.F("UI_Battery_TimeLeft", Fmt.Dur(B.Remaining * 3600.0 / -B.Rate));
+            else if (B.Charging && B.Rate > 0 && B.FullCharged > B.Remaining) eta = L.F("UI_Battery_FullIn", Fmt.Dur((B.FullCharged - B.Remaining) * 3600.0 / B.Rate));
+            else if (B.OnAc) eta = L.F("UI_Battery_NotCharging", ChargeMode);
             Th.Txt(g, eta, Th.F(9f), Th.Dim, x, y + Th.P(44));
-            Th.Txt(g, "Gesundheit " + Fmt.N(B.Health, 1) + " % · " + B.CycleCount + " Zyklen · " + Fmt.N(B.FullCharged / 1000.0, 1) + "/" + Fmt.N(B.Designed / 1000.0, 1) + " Wh", Th.F(8.5f), Th.Dim, x, y + Th.P(64));
+            Th.Txt(g, L.F("UI_Battery_HealthLine", Fmt.N(B.Health, 1), B.CycleCount, Fmt.N(B.FullCharged / 1000.0, 1), Fmt.N(B.Designed / 1000.0, 1)), Th.F(8.5f), Th.Dim, x, y + Th.P(64));
         }
     }
 
@@ -535,11 +534,11 @@ namespace YogaTool.Panel
         {
             var g = e.Graphics; DrawCard(g);
             int x0 = Th.P(16), right = Width - Th.P(16);
-            Th.Txt(g, "PROGRAMME", Th.Semi(8f), Th.Dim, x0, Th.P(14));
-            Th.Txt(g, Tab == 0 ? "Wer gerade Strom zieht" : "Verbrauch der letzten 24 Stunden", Th.Semi(11.5f), Th.Text, x0, Th.P(32));
+            Th.Txt(g, L.Get("UI_Procs_Header"), Th.Semi(8f), Th.Dim, x0, Th.P(14));
+            Th.Txt(g, Tab == 0 ? L.Get("UI_Procs_TitleLive") : L.Get("UI_Procs_Title24h"), Th.Semi(11.5f), Th.Text, x0, Th.P(32));
 
             // Tabs
-            string[] names = { "Live", "24 h" };
+            string[] names = { L.Get("UI_Procs_TabLive"), L.Get("UI_Procs_Tab24h") };
             int tw = Th.P(64), th = Th.P(28), tx = right - tw * 2;
             using (var p = Th.Round(new RectangleF(tx, Th.P(16), tw * 2, th), Th.Pf(8))) using (var b = new SolidBrush(Th.Track)) g.FillPath(b, p);
             for (int i = 0; i < 2; i++)
@@ -556,7 +555,7 @@ namespace YogaTool.Panel
             int barW = right - barX - valW - colW * 3 - Th.P(8);
             if (Tab == 0)
             {
-                Header(g, x0, y - Th.P(18), barX, barW, valW, colW, right, "≈ Watt", new[] { "CPU", "GPU", "RAM" });
+                Header(g, x0, y - Th.P(18), barX, barW, valW, colW, right, L.Get("UI_Procs_ColWatt"), new[] { "CPU", "GPU", "RAM" });
                 var list = Rows.OrderByDescending(r => r.Watt).ThenByDescending(r => r.Cpu).Take(Math.Max(1, (Height - y - Th.P(10)) / rh)).ToList();
                 double max = Math.Max(0.5, list.Count > 0 ? list.Max(r => r.Watt) : 1);
                 for (int i = 0; i < list.Count; i++)
@@ -570,23 +569,23 @@ namespace YogaTool.Panel
                     Cell(g, Fmt.N(r.Gpu, 1) + "%", barX + barW + valW + colW * 2, ry, rh, r.Gpu > 10);
                     Cell(g, r.MemMB >= 1024 ? Fmt.N(r.MemMB / 1024, 1) + " G" : Fmt.N(r.MemMB, 0) + " M", barX + barW + valW + colW * 3, ry, rh, false);
                 }
-                Th.Txt(g, "≈ Watt: gemessene Kern-/GPU-Leistung, anteilig nach Auslastung verteilt", Th.F(7.5f), Th.Faint, x0, Height - Th.P(20));
+                Th.Txt(g, L.Get("UI_Procs_WattFootnote"), Th.F(7.5f), Th.Faint, x0, Height - Th.P(20));
                 return;
             }
             // 24h
             if (AppsState != "done")
             {
-                string msg = AppsState == "loading" ? "Lese Windows-Energiedaten …" : AppsState == "error" ? "Fehler: " + AppsError + " – klicken für neuen Versuch" : "Klicken, um die Energiedaten der letzten 24 h zu laden";
-                string sub = AppsState == "loading" ? "" : "Windows speichert den Verbrauch je App. Zum Auslesen sind einmal Admin-Rechte nötig (UAC).";
+                string msg = AppsState == "loading" ? L.Get("UI_Procs_Loading") : AppsState == "error" ? L.F("UI_Procs_LoadError", AppsError) : L.Get("UI_Procs_IdleHint");
+                string sub = AppsState == "loading" ? "" : L.Get("UI_Procs_AdminNote");
                 var area = new Rectangle(x0, y, right - x0, Height - y - Th.P(20));
                 Th.TxtC(g, msg, Th.Semi(10f), AppsState == "error" ? Th.Red : Th.Text, new Rectangle(area.X, area.Y + area.Height / 2 - Th.P(24), area.Width, Th.P(24)));
                 Th.TxtC(g, sub, Th.F(8.5f), Th.Dim, new Rectangle(area.X, area.Y + area.Height / 2 + Th.P(2), area.Width, Th.P(20)));
                 return;
             }
-            Header(g, x0, y - Th.P(18), barX, barW, valW, colW, right, "Wh", new[] { "CPU", "Display", "Netz" });
+            Header(g, x0, y - Th.P(18), barX, barW, valW, colW, right, "Wh", new[] { "CPU", L.Get("UI_Procs_ColDisplay"), L.Get("UI_Procs_ColNet") });
             if (!double.IsNaN(HwPkg))
             {
-                string s = "Chip gemessen: " + Fmt.N(HwPkg, 1) + " Wh" + (!double.IsNaN(HwSpan) && HwSpan > 0 ? " · Ø " + Fmt.N(HwPkg / HwSpan, 1) + " W" : "") + "   ·   neu laden";
+                string s = L.F("UI_Procs_ChipMeasured", Fmt.N(HwPkg, 1)) + (!double.IsNaN(HwSpan) && HwSpan > 0 ? L.F("UI_Procs_AvgPower", Fmt.N(HwPkg / HwSpan, 1)) : "") + "   ·   " + L.Get("UI_Procs_Reload");
                 Th.TxtR(g, s, Th.F(8f), Th.Dim, right, Th.P(52) - Th.P(1));
             }
             double total = Apps.Sum(a => a.Wh), amax = Math.Max(0.001, Apps.Count > 0 ? Apps.Max(a => a.Wh) : 1);
@@ -607,7 +606,7 @@ namespace YogaTool.Panel
         void Header(Graphics g, int x0, int y, int barX, int barW, int valW, int colW, int right, string val, string[] cols)
         {
             var f = Th.F(7.5f);
-            Th.Txt(g, "NAME", f, Th.Dim, x0, y);
+            Th.Txt(g, L.Get("UI_Procs_ColName"), f, Th.Dim, x0, y);
             Th.TxtR(g, val.ToUpperInvariant(), f, Th.Dim, barX + barW + valW, y);
             for (int i = 0; i < cols.Length; i++) Th.TxtR(g, cols[i].ToUpperInvariant(), f, Th.Dim, barX + barW + valW + colW * (i + 1), y);
         }
