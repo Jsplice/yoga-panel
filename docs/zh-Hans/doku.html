@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoga Panel – 文档</title>
+<meta name="description" content="面向 Lenovo Yoga 7 2-in-1 的 Yoga Panel 安装、使用、命令行与技术说明。">
+<meta name="theme-color" content="#101014">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238e7cff'/%3E%3Cstop offset='1' stop-color='%2340c8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M18 5 9 18h6l-2 9 9-13h-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/yoga-panel/assets/style.css">
+</head>
+<body>
+<nav class="lang-switch" aria-label="Language">
+  <a href="../doku.html">English</a>
+  <a href="doku.html">简体中文</a>
+  <a href="../de/doku.html">Deutsch</a>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e7cff"/><stop offset="1" stop-color="#40c8ff"/></linearGradient></defs>
+  <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M18 5 9 18h6l-2 9 9-13h-6z" fill="#fff"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><svg class="logo"><use href="#logo"/></svg>Yoga Panel</a>
+    <nav class="links">
+      <a href="./">概览</a>
+      <a href="https://github.com/Jsplice/yoga-panel/releases/latest/download/YogaPanel.zip">下载</a>
+      <a href="https://github.com/Jsplice/yoga-panel">GitHub</a>
+    </nav>
+  </div>
+</header><div class="wrap doc">
+  <aside class="toc">
+    <b>目录</b>
+    <a href="#installation">安装</a>
+    <a href="#app">应用程序</a>
+    <a class="sub2" href="#charts">图表</a>
+    <a class="sub2" href="#programs">程序列表</a>
+    <a class="sub2" href="#controls">开关</a>
+    <a class="sub2" href="#tray">托盘与自动启动</a>
+    <a href="#commands">命令行</a>
+    <a class="sub2" href="#live-monitor">实时监控</a>
+    <a href="#modes">模式说明</a>
+    <a href="#admin">管理员权限</a>
+    <a href="#data">存储数据</a>
+    <a href="#technology">技术原理</a>
+    <a href="#build">自行构建</a>
+    <a href="#troubleshooting">故障排除</a>
+    <a href="#uninstall">卸载</a>
+  </aside>
+
+  <article class="content">
+    <h1>文档</h1>
+    <p>Yoga Panel 由两个相互配套的程序组成：</p>
+    <ul>
+      <li><code>YogaPanel.exe</code> – 包含窗口、图表和托盘图标的应用程序。</li>
+      <li><code>yoga.exe</code> – 命令行。该应用程序也会使用它来执行需要管理员权限的操作。</li>
+    </ul>
+    <div class="callout warn"><p>在 <b>Lenovo Yoga 7 二合一 16ILL10</b>（型号 83JT，Intel Core Ultra “Lunar Lake”）上开发并测试。部分功能可能也适用于其他 Lenovo 设备，但尚未测试。本产品并非 Lenovo 官方产品。</p></div><h2 id="installation">安装</h2>
+    <ol>
+      <li><a href="https://github.com/Jsplice/yoga-panel/releases/latest/download/YogaPanel.zip">下载 YogaPanel.zip</a>。</li>
+      <li>将其解压到一个永久文件夹中，例如 <code>C:\Tools\YogaPanel</code>。两个 EXE 文件，以及包含语言资源的 <code>zh-Hans</code> 和 <code>de</code> 文件夹，都必须位于同一文件夹中。</li>
+      <li>启动 <code>YogaPanel.exe</code>。</li>
+    </ol>
+    <p>没有安装程序。唯一的要求是 .NET Framework 4.8，而 Windows 10 和 11 已经包含该框架。Lenovo 驱动程序“Lenovo Energy Management”（<code>AcpiVpc.sys</code>）会通过 Windows Update 安装，并且通常已安装在 Yoga 上。</p>
+    <div class="callout"><p><b>SmartScreen 警告：</b>这些程序没有数字签名。因此，首次启动时，Windows 会显示“Windows 已保护您的电脑”。请单击“更多信息”，然后选择“仍然运行”。如果您不信任该下载文件，可以<a href="#build">自行</a>从源代码构建这些程序。</p></div>
+    <p><b>在任何地方使用命令行：</b>将该文件夹添加到 PATH 变量中，之后 <code>yoga</code> 即可在任意终端中使用。在 PowerShell 中，请针对自己的用户执行以下操作：</p>
+<pre><code>[Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\Tools\YogaPanel", "User")</code></pre>
+    <p>然后打开一个新终端。</p>
+    <p><b>Lenovo Vantage 和 Legion Toolkit</b> 可以一并安装。如果两个程序同时设置模式，则以最后写入的程序为准。如果您使用 Yoga Panel 替代其他程序，最好先卸载它们。</p><h2 id="app">应用程序</h2>
+    <p>窗口顶部有一个工具栏，包含<b>刷新</b>（0.5 秒、1 秒、2 秒、5 秒）和<b>时间范围</b>（1 分钟至 24 小时）。两者适用于所有图表，并且会保存。右侧显示电池和所有开关；底部是程序列表。应用程序会记住窗口的大小和位置。</p><a id="diagramme"></a><h3 id="charts">图表</h3>
+    <div class="tablebox"><table>
+      <thead><tr><th>图表</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>利用率</td><td><span class="dot" style="background:var(--violet)"></span>CPU 和 <span class="dot" style="background:var(--cyan)"></span>GPU 的百分比，下方显示当前 CPU 时钟频率。</td></tr>
+        <tr><td>内存</td><td>已用 RAM（GB）。坐标轴上限为已安装内存。下方是独立的 <b>分页</b> 条带（MB/s）——即 Windows 当前在 RAM 和 SSD 之间移动的数据量。数值下方显示提交量（已提交的内存，含页面文件）和页面文件使用量。</td></tr>
+        <tr><td>功耗</td><td>芯片功耗（瓦），分层显示：<span class="dot" style="background:var(--violet)"></span>核心、<span class="dot" style="background:var(--cyan)"></span>GPU、<span class="dot" style="background:var(--slate,#7882a0)"></span>剩余 SoC 以及 <span class="dot" style="background:var(--orange)"></span>RAM。使用电池时，还显示电池放电功率（整个设备，含显示屏）。</td></tr>
+        <tr><td>温度</td><td>芯片温度（°C）。</td></tr>
+      </tbody>
+    </table></div>
+    <p>将鼠标悬停在图表上，会显示该时刻的数值，包括时间。对于 1 小时及以上的区间，图表显示每分钟平均值。这些数据会保留 48 小时，并在重启后仍然存在。1 至 15 分钟的精细原始数值仅存在于内存中。</p>
+
+    <a id="programme"></a><h3 id="programs">程序列表</h3>
+    <ul>
+      <li><b>实时</b>：按预估功耗显示程序。同名进程会合并显示（<code>svchost ×98</code>）。瓦数仅为估算值：通过利用率按比例分配测得的核心和GPU功耗。</li>
+      <li><b>24小时</b>：过去24小时内各应用程序的能源消耗情况，数据来自Windows（“系统资源使用监控器”）。Windows仅授予管理员权限时才会提供此数据，因此应用会通过UAC请求一次权限。</li>
+    </ul><a id="schalter"></a><h3 id="controls">开关</h3>
+    <div class="tablebox"><table>
+      <thead><tr><th>开关</th><th>效果</th></tr></thead>
+      <tbody>
+        <tr><td>性能模式</td><td>节能、智能、极致。对应 <kbd>Fn</kbd>+<kbd>Q</kbd>，并设置匹配的 Windows 电源模式。</td></tr>
+        <tr><td>充电模式</td><td>标准、保养（充电至约 80 % 时停止）、快充。</td></tr>
+        <tr><td>显示</td><td>内部显示为 60 或 120 Hz。</td></tr>
+        <tr><td>键盘灯</td><td>关闭、1 级、2 级、自动。</td></tr>
+        <tr><td>亮度</td><td>屏幕亮度 0–100 %。</td></tr>
+        <tr><td>Fn 锁定</td><td>开启：F1–F12 无需 <kbd>Fn</kbd>。关闭：媒体键无需 <kbd>Fn</kbd>。</td></tr>
+        <tr><td>USB 充电</td><td>笔记本电脑处于关闭或睡眠状态时，USB 端口仍可为设备充电。</td></tr>
+        <tr><td>触摸屏 / 触控笔 / 触摸板</td><td>分别关闭或开启相应输入设备（需管理员批准）。</td></tr>
+        <tr><td>电池供电时的 CPU 睿频</td><td>关闭可显著节省电池电量，但会牺牲峰值性能。</td></tr>
+        <tr><td>随 Windows 启动</td><td>登录时直接在托盘中启动应用。</td></tr>
+      </tbody>
+    </table></div>
+    <p>应用程序会持续读取当前状态。若通过 <kbd>Fn</kbd>+<kbd>Q</kbd> 更改模式，显示将在数秒内随之更新。</p><h3 id="tray">托盘与自动启动</h3>
+    <p>点击 X 关闭只会隐藏窗口；应用程序仍会在通知区域中继续运行。托盘图标显示当前芯片的功耗（单位：瓦特）。颜色代表当前模式：<span style="color:var(--green)">绿色</span>表示节能模式，白色表示智能模式，<span style="color:var(--orange)">橙色</span>表示极致。下方的条状图显示电池电量。</p>
+    <ul>
+      <li><b>左键单击</b>可打开或隐藏窗口。</li>
+      <li><b>右键单击</b>可选择性能模式、充电模式和“退出”。</li>
+    </ul>
+    <p>窗口隐藏期间，应用程序的测量频率会降低（最多每 2 秒一次，且不含进程列表），大约需要占用 CPU 核心的 0.2%。历史记录仍会继续运行。“随 Windows 启动”会将 <code>YogaPanel.exe --tray</code> 写入用户的自动启动项。该应用程序只能启动一次；第二次启动时，现有窗口会重新显示到前台。</p><a id="befehle"></a><h2 id="commands">命令行</h2>
+    <p><code>yoga help</code> 显示概览。英语是标准命令语言；德语命令名称和参数仍可作为别名使用。</p>
+    <div class="tablebox"><table>
+      <thead><tr><th>命令</th><th>效果</th></tr></thead>
+      <tbody>
+        <tr><td colspan="2" style="color:var(--cyan)">概览</td></tr>
+        <tr><td><code>yoga</code></td><td>一目了然：电池、模式、功耗、CPU、内存、显示和输入设备。</td></tr>
+        <tr><td><code>yoga live [sec]</code></td><td>终端中的实时监控，见下文。</td></tr>
+        <tr><td><code>yoga top [count]</code></td><td>按 CPU、GPU、RAM 和估算功耗（1 秒采样）显示进程。</td></tr>
+        <tr><td><code>yoga apps [hours] [--battery]</code></td><td>来自 Windows 的每个应用能耗。<code>--battery</code> 仅统计电池供电时间。管理员权限。</td></tr>
+        <tr><td><code>yoga battery [--report]</code></td><td>电池健康状态、循环次数和电压。<code>--report</code> 打开 Windows 电池报告。</td></tr>
+        <tr><td colspan="2" style="color:var(--cyan)">能源</td></tr>
+        <tr><td><code>yoga mode quiet|balanced|performance</code></td><td>Lenovo 性能模式及对应的 Windows 电源模式。<code>--lenovo-only</code> 保持 Windows 设置不变。</td></tr>
+        <tr><td><code>yoga winmode efficiency|balanced|performance</code></td><td>仅使用 Windows 电源模式。</td></tr>
+        <tr><td><code>yoga charge normal|conservation|rapid</code></td><td>充电模式。</td></tr>
+        <tr><td><code>yoga boost on|off|efficient [--ac|--dc]</code></td><td>CPU 睿频，适用于 AC（<code>--ac</code>）、电池（<code>--dc</code>）或两者。</td></tr>
+        <tr><td><code>yoga cpumax 5-100 [--ac|--dc]</code></td><td>处理器最大状态百分比。</td></tr>
+        <tr><td><code>yoga plan [name|number]</code></td><td>显示或切换 Windows 电源计划。</td></tr>
+        <tr><td colspan="2" style="color:var(--cyan)">Yoga 硬件</td></tr>
+        <tr><td><code>yoga touch on|off</code></td><td>触摸屏。管理员权限。</td></tr>
+        <tr><td><code>yoga pen on|off</code></td><td>触控笔输入。管理员权限。</td></tr>
+        <tr><td><code>yoga touchpad on|off</code></td><td>触摸板。管理员权限。</td></tr>
+        <tr><td><code>yoga fnlock on|off</code></td><td>Fn 锁定。</td></tr>
+        <tr><td><code>yoga keyboard off|low|high|auto</code></td><td>键盘背光。</td></tr>
+        <tr><td><code>yoga usb on|off</code></td><td>设备关机或睡眠时通过 USB 充电。</td></tr>
+        <tr><td><code>yoga hz [60|120|min|max]</code></td><td>内部显示器的刷新率。不指定值时：显示当前刷新率和可用刷新率。</td></tr>
+        <tr><td><code>yoga brightness [0-100]</code></td><td>屏幕亮度。</td></tr>
+      </tbody>
+    </table></div>
+    <p>不带值的命令会显示当前状态，例如 <code>yoga mode</code> 或 <code>yoga charge</code>。</p>
+    <p>德语命令名称仍可作为别名使用：例如 <code>yoga akku</code>、<code>yoga modus spar</code>、<code>yoga laden schonen</code>、<code>yoga stift an</code>、<code>yoga tastatur auto</code> 和 <code>yoga hell 50</code>。</p>
+    <p><b>语言：</b> <code>YOGA_LANG=en|zh-Hans|de</code> 用于选择 CLI 语言。若不指定，CLI 始终使用英语；应用程序则使用 Windows 界面语言。未知值将回退到英语。</p><a id="live"></a><h3 id="live-monitor">实时监控</h3>
+    <p><code>yoga live</code> 每 1.5 秒（或指定秒数）刷新一次功耗、利用率、内存及最大资源消耗项。按键说明：</p>
+    <div class="tablebox"><table>
+      <tbody>
+        <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>模式：节能 / 智能 / 极限</td></tr>
+        <tr><td><kbd>c</kbd></td><td>循环充电模式</td></tr>
+        <tr><td><kbd>h</kbd></td><td>切换 60 / 120 Hz</td></tr>
+        <tr><td><kbd>k</kbd></td><td>循环切换键盘背光</td></tr>
+        <tr><td><kbd>f</kbd></td><td>切换 Fn 锁定</td></tr>
+        <tr><td><kbd>t</kbd></td><td>切换触摸屏</td></tr>
+        <tr><td><kbd>s</kbd></td><td>更改程序列表排序</td></tr>
+        <tr><td><kbd>q</kbd></td><td>退出</td></tr>
+      </tbody>
+    </table></div><a id="modi"></a><h2 id="modes">模式说明</h2><h3>性能模式</h3>
+    <p>Lenovo 模式会在固件中决定芯片可使用的功耗上限以及风扇的最大噪音。Windows 电源模式还会控制 Windows 提升时钟频率的速度。Yoga Panel 会据此设置两者：</p>
+    <div class="tablebox"><table>
+      <thead><tr><th>Lenovo 模式</th><th>Windows 电源模式</th><th>适用场景</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:var(--green)"></span>节能</td><td>最佳能效</td><td>长续航、安静</td></tr>
+        <tr><td><span class="dot" style="background:#fff"></span>智能模式</td><td>均衡模式</td><td>日常使用</td></tr>
+        <tr><td><span class="dot" style="background:var(--orange)"></span>极致</td><td>最佳性能</td><td>编译、游戏、导出</td></tr>
+      </tbody>
+    </table></div><h3>充电模式</h3>
+    <ul>
+      <li><b>标准</b>会充至 100 %。</li>
+      <li><b>保养模式</b>（保持模式）会将电池电量维持在约 80 %。如果笔记本电脑通常一直插电使用，此模式有助于延长电池寿命。</li>
+      <li><b>快充模式</b>会以更高的电流充电。保养模式和快充模式互斥。</li>
+    </ul><h2 id="admin">管理员权限</h2>
+    <p>大多数功能无需管理员权限即可运行。例外情况：</p>
+    <ul>
+      <li><b>触摸屏、触控笔、触摸板</b>：Windows 仅允许管理员关闭和开启这些设备。</li>
+      <li><b>各应用能耗</b>（<code>yoga apps</code>，“24 小时”选项卡）：Windows 的能耗数据受到保护。</li>
+    </ul>
+    <p>在这些情况下，Windows 会通过 UAC 提示。随后 <code>yoga.exe</code> 会以提升后的权限重新启动自身，仅执行该操作后再次退出。应用程序本身绝不会以管理员身份运行。</p><a id="daten"></a><h2 id="data">存储数据</h2>
+    <div class="tablebox"><table>
+      <thead><tr><th>内容</th><th>位置</th></tr></thead>
+      <tbody>
+        <tr><td>设置（刷新、时间范围、窗口大小）</td><td><code>HKCU\Software\YogaPanel</code></td></tr>
+        <tr><td>历史记录（分钟平均值，48小时）</td><td><code>%LOCALAPPDATA%\YogaPanel\history.bin</code></td></tr>
+        <tr><td>自动启动</td><td><code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>，条目 <code>YogaPanel</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>Yoga Panel 不会向互联网发送任何数据，也没有遥测功能。</p><a id="technik"></a><h2 id="technology">技术</h2>
+    <p>所有 Lenovo 功能均通过Lenovo 驱动程序 <code>\\.\EnergyDrv</code> (<code>AcpiVpc.sys</code>) 运行。该驱动程序将命令传递给固件的 ACPI 方法。这些调用无需管理员权限。已在此设备上验证：</p>
+    <div class="tablebox"><table>
+      <thead><tr><th>IOCTL</th><th>ACPI</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td><code>0x8310213C</code></td><td>DYTC</td><td>性能模式。GET = 2。SET：节能 <code>0x13B001</code>、最高 <code>0x12B001</code>、标准 <code>0x1FB001</code></td></tr>
+        <tr><td><code>0x831020F8</code></td><td>GBMD / SBMC</td><td>充电模式。读取 <code>0xFF</code>（第 5 位 = 保养，第 2 位 = 快充）。设置：3/5 开启/关闭保养，7/8 开启/关闭快充</td></tr>
+        <tr><td><code>0x831020E8</code></td><td>HALS / SALS</td><td>读取 2（第 10 位 = Fn 锁定，第 7 位 = USB 充电）。<code>0x0E</code>/<code>0x0F</code> 开启/关闭 Fn 锁定，<code>0x0A</code>/<code>0x0B</code> 开启/关闭 USB</td></tr>
+        <tr><td><code>0x83102144</code></td><td>KBLC</td><td>键盘灯。1 = 查询类型，<code>2|type&lt;&lt;4</code> 读取，<code>3|type&lt;&lt;4|level&lt;&lt;16</code> 设置（类型 3：级别 0–3，3 = 自动）</td></tr>
+      </tbody>
+    </table></div>
+    <p>Legion 接口（<code>LENOVO_GAMEZONE_DATA</code> 及相关接口）在 Yoga 上存在，但其固件并未实现这些接口。因此 Legion Toolkit 在此仅能部分使用。</p><h3>测量项</h3>
+    <ul>
+      <li><b>功耗</b>：通过 Windows 性能计数器“能源计量器”获取 Intel RAPL（SoC、核心、GPU 和 RAM 的功耗，单位：瓦特）。</li>
+      <li><b>计数器</b>通过 PDH 查询，并使用英文名称，因此不受系统语言影响。</li>
+      <li><b>进程</b>通过 <code>NtQuerySystemInformation</code> 获取——一次调用即可获取所有进程信息，无需 WMI。</li>
+      <li><b>电池</b>直接通过 Windows 的电池 IOCTL 获取。</li>
+      <li><b>应用功耗</b>通过 <code>powercfg /srumutil</code> 获取。</li>
+      <li><b>内存</b>通过 <code>GlobalMemoryStatusEx</code> 以及“页面文件”和“内存\每秒页数”计数器获取。</li>
+      <li><b>显示</b>通过 <code>QueryDisplayConfig</code>/<code>ChangeDisplaySettingsEx</code> 获取，亮度则通过 WMI 获取。</li>
+      <li><b>输入设备</b>通过 SetupAPI 查找（仅限内部 I²C 设备），并通过 <code>pnputil</code> 切换。</li>
+    </ul><h3>源代码结构</h3>
+    <div class="tablebox"><table>
+      <tbody>
+        <tr><td><code>src/Native.cs</code></td><td>所有 Windows 和 Lenovo 接口</td></tr>
+        <tr><td><code>src/Sampler.cs</code></td><td>测量循环，由应用程序和命令行共享</td></tr>
+        <tr><td><code>src/Program.cs</code></td><td>命令行 <code>yoga.exe</code></td></tr>
+        <tr><td><code>src/Resources/Strings*.resx</code></td><td>资源：英语（中性）、简体中文和德语</td></tr>
+        <tr><td><code>src/Resources/L.cs</code></td><td>语言选择和资源访问（<code>L.Get</code>）</td></tr>
+        <tr><td><code>src/Panel/Ui.cs</code></td><td>应用程序的颜色、字体和控件</td></tr>
+        <tr><td><code>src/Panel/Charts.cs</code></td><td>历史记录、图表、电池和程序列表</td></tr>
+        <tr><td><code>src/Panel/MainForm.cs</code></td><td>窗口、布局、托盘和动作</td></tr>
+        <tr><td><code>tools/ResxToResources.cs</code></td><td>构建辅助工具，将 <code>.resx</code> 编译为 <code>.resources</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>应用程序使用 WinForms/GDI+ 自行绘制所有内容，不依赖外部库。</p><a id="bauen"></a><h2 id="build">自行构建</h2>
+    <p>无需安装任何内容。<code>build.cmd</code> 使用 Windows 中 .NET Framework 自带的 C# 编译器：</p>
+<pre><code>git clone https://github.com/Jsplice/yoga-panel.git
+cd yoga-panel
+build.cmd</code></pre>
+    <p>之后，<code>yoga.exe</code> 和 <code>YogaPanel.exe</code> 会出现在项目文件夹中，与存放卫星资源程序集 <code>zh-Hans</code> 和 <code>de</code> 文件夹一同存在。如果应用程序正在运行，请先通过系统托盘菜单退出，否则无法覆盖写入文件。</p><a id="probleme"></a><h2 id="troubleshooting">故障排除</h2><h3>缺少“EnergyDrv 驱动程序”或无法设置模式</h3>
+    <p>缺少Lenovo 驱动程序。请在设备管理器中查看“系统设备”下的“Lenovo Energy Management”，或通过 Windows Update 或Lenovo 支持页面重新安装。</p><h3>电源图表保持空白</h3>
+    <p>“能源计量器”计数器缺失。它们仅存在于运行当前 Windows 系统的英特尔设备中。Windows 更新后重启通常会有所帮助。</p><h3>模式会不断跳回原状态</h3>
+    <p>通常是其他程序（Vantage、Legion Toolkit 或Lenovo 服务程序）重新设置了模式。请退出或卸载这些程序。</p><h3>触摸屏开关无响应</h3>
+    <p>UAC 提示被拒绝，或最终显示在窗口后面。再次切换并确认提示。</p><a id="deinstallation"></a><h2 id="uninstall">卸载</h2>
+    <ol>
+      <li>关闭“随 Windows 启动”。</li>
+      <li>通过系统托盘菜单退出应用程序，并删除文件夹。</li>
+      <li>可选地移除 <code>%LOCALAPPDATA%\YogaPanel</code> 和 <code>HKCU\Software\YogaPanel</code>。</li>
+    </ol>
+    <p>各模式将保持上次设置时的状态。它们属于固件，而非应用程序。</p>
+  </article>
+</div><footer>
+  <div class="wrap">
+    <span>Yoga Panel · MIT 许可证 · 非 Lenovo 官方产品</span>
+    <span><a href="./">概览</a> · <a href="https://github.com/Jsplice/yoga-panel/issues">报告问题</a></span>
+  </div>
+</footer>
+</body>
+</html>

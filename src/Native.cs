@@ -34,7 +34,7 @@ namespace YogaTool
         public static uint Call(uint code, uint input)
         {
             IntPtr h = CreateFile("\\\\.\\EnergyDrv", 0xC0000000, 3, IntPtr.Zero, 3, 0, IntPtr.Zero);
-            if (h == new IntPtr(-1)) throw new Exception("Lenovo-Treiber (EnergyDrv) nicht erreichbar");
+            if (h == new IntPtr(-1)) throw new Exception(L.Get("Error_LenovoDriverUnavailable"));
             try
             {
                 uint o; int r;
@@ -114,10 +114,10 @@ namespace YogaTool
         public static string KbdName(int type, int level)
         {
             if (level < 0) return "?";
-            if (level == 0) return "aus";
-            if (type == 3 && level == 3) return "auto";
-            if (type == 1) return "an";
-            return level == 1 ? "niedrig" : "hoch";
+            if (level == 0) return L.Get("UI_KbdName_Off");
+            if (type == 3 && level == 3) return L.Get("UI_KbdName_Auto");
+            if (type == 1) return L.Get("UI_KbdName_On");
+            return level == 1 ? L.Get("UI_KbdName_Low") : L.Get("UI_KbdName_High");
         }
     }
 
@@ -151,10 +151,10 @@ namespace YogaTool
         }
         public static string OverlayName(Guid g)
         {
-            if (g == Efficiency) return "Beste Energieeffizienz";
-            if (g == BestPerf) return "Beste Leistung";
-            if (g == Balanced || g == new Guid("381b4222-f694-41f0-9685-ff5bb260df2e")) return "Ausgeglichen";
-            if (g == new Guid("3af9b8d9-7c97-431d-ad78-34a8bfea439f")) return "Bessere Leistung";
+            if (g == Efficiency) return L.Get("UI_PowerOverlay_BestEfficiency");
+            if (g == BestPerf) return L.Get("UI_PowerOverlay_BestPerformance");
+            if (g == Balanced || g == new Guid("381b4222-f694-41f0-9685-ff5bb260df2e")) return L.Get("UI_PowerOverlay_Balanced");
+            if (g == new Guid("3af9b8d9-7c97-431d-ad78-34a8bfea439f")) return L.Get("UI_PowerOverlay_BetterPerformance");
             return g.ToString();
         }
 
@@ -528,7 +528,7 @@ namespace YogaTool
             dm.dmDisplayFrequency = hz;
             dm.dmFields = 0x400000; // DM_DISPLAYFREQUENCY
             int rc = ChangeDisplaySettingsEx(dev, ref dm, IntPtr.Zero, 1, IntPtr.Zero);
-            if (rc != 0) throw new Exception("Bildwiederholrate " + hz + " Hz abgelehnt (Code " + rc + ")");
+            if (rc != 0) throw new Exception(L.F("Error_DisplayRateRejected", hz, rc));
         }
 
         [DllImport("user32.dll")] static extern int GetSystemMetrics(int i);

@@ -3,3 +3,5 @@
 *.pdb
 dist/
 .claude/
+.localize/
+*.resources.dll

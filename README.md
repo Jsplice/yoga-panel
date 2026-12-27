@@ -1,50 +1,69 @@
+[English](README.md) | [简体中文](README.zh-Hans.md) | [Deutsch](README.de.md)
+
 # Yoga Panel
 
-Schlanke Steuerzentrale für das **Lenovo Yoga 7 2-in-1 16ILL10** (Intel Lunar Lake). Ersetzt Lenovo Vantage und das Legion Toolkit: zwei kleine EXE-Dateien (~340 KB), kein Hintergrunddienst, kein Konto.
+A lean control center for the **Lenovo Yoga 7 2-in-1 16ILL10** (Intel Lunar Lake). It replaces Lenovo Vantage and the Legion Toolkit: two small EXE files (~340 KB), no background service, no account.
 
-**[Übersicht](https://jsplice.github.io/yoga-panel/) · [Dokumentation](https://jsplice.github.io/yoga-panel/doku.html) · [Download](https://github.com/Jsplice/yoga-panel/releases/latest/download/YogaPanel.zip)**
+**[Overview](https://jsplice.github.io/yoga-panel/) · [Documentation](https://jsplice.github.io/yoga-panel/doku.html) · [Download](https://github.com/Jsplice/yoga-panel/releases/latest/download/YogaPanel.zip)**
 
 ![Yoga Panel](docs/screenshot.png)
 
-## Funktionen
+## Features
 
-- **Live-Diagramme**: Leistung gestapelt nach Kernen, GPU, SoC und RAM, Auslastung, Arbeitsspeicher mit Paging, Temperatur. Aktualisierung 0,5–5 s, Zeitraum 1 min bis 24 h, Verlauf 48 h gespeichert.
-- **Leistungsmodus** Akku sparen / Intelligent / Extrem (wie <kbd>Fn</kbd>+<kbd>Q</kbd>) samt passendem Windows-Energiemodus, CPU-Turbo, max. Prozessorleistung.
-- **Lademodus** Normal / Schonen (~80 %) / Schnell, Akku-Gesundheit und Zyklen.
-- **Yoga-Hardware**: Touchscreen, Stift und Touchpad abschalten, Fn-Lock, USB-Laden im Standby, Tastaturlicht, 60/120 Hz, Helligkeit.
-- **Programmliste**: wer gerade Strom zieht (live) oder der Windows-Energieverbrauch pro App der letzten 24 h.
-- **Tray-Symbol** mit aktueller Leistung in Watt, Rechtsklick für Modus und Lademodus. Versteckt etwa 0,2 % eines CPU-Kerns.
+- **Live charts**: power stacked by cores, GPU, SoC and RAM; utilization; memory with paging; temperature. Refresh every 0.5–5 s, range from 1 min to 24 h, history kept for 48 h.
+- **Performance modes** Battery saver / Intelligent / Extreme (the same as <kbd>Fn</kbd>+<kbd>Q</kbd>) together with the matching Windows power mode, CPU turbo and maximum processor state.
+- **Charge modes** Normal / Conservation (~80 %) / Fast, battery health and cycle count.
+- **Yoga hardware**: switch the touchscreen, pen and touchpad off, Fn lock, USB charging in standby, keyboard backlight, 60/120 Hz, brightness.
+- **Program list**: who is drawing power right now (live) or Windows energy usage per app over the last 24 h.
+- **Tray icon** with the current power draw in watts; right-click for performance mode and charge mode. While hidden it takes about 0.2 % of one CPU core.
+- **Languages**: English (neutral), Simplified Chinese (`zh-Hans`) and German (`de`). The GUI follows `YOGA_LANG`, then the Windows UI language, then English. The CLI always defaults to English and switches language only when `YOGA_LANG` is set explicitly.
 
 ## Installation
 
-1. [YogaPanel.zip](https://github.com/Jsplice/yoga-panel/releases/latest/download/YogaPanel.zip) herunterladen und entpacken. `YogaPanel.exe` und `yoga.exe` müssen im selben Ordner liegen.
-2. `YogaPanel.exe` starten.
+1. [Download YogaPanel.zip](https://github.com/Jsplice/yoga-panel/releases/latest/download/YogaPanel.zip) and extract it. `YogaPanel.exe`, `yoga.exe` and the `zh-Hans` / `de` folders with their satellite resources must stay in the same directory.
+2. Start `YogaPanel.exe`.
 
-Voraussetzung ist nur das .NET Framework 4.8, das in Windows 10/11 enthalten ist. Die Programme sind nicht signiert, SmartScreen fragt daher beim ersten Start nach („Weitere Informationen“ → „Trotzdem ausführen“).
+Only the .NET Framework 4.8 that ships with Windows 10/11 is required. The programs are not signed, so SmartScreen asks on first start ("More info" → "Run anyway").
 
-## Kommandozeile
+## Command line
 
-| Befehl | Wirkung |
-|---|---|
-| `yoga` | Alles auf einen Blick |
-| `yoga live [sek]` | Live-Monitor mit Hotkeys (1/2/3 Modus, c Laden, h Hz, k Licht, f Fn, t Touch, s Sortierung, q Ende) |
-| `yoga top [n]` | Programme nach CPU, GPU, RAM und ≈ Watt |
-| `yoga apps [stunden] [--akku]` | Energie pro App laut Windows-Energieschätzung (Admin/UAC) |
-| `yoga akku [--report]` | Akku-Gesundheit, Zyklen, Spannung; `--report` öffnet den Windows-Akkubericht |
-| `yoga modus spar\|auto\|max` | Lenovo-Leistungsmodus und passender Windows-Energiemodus. `--nur-lenovo` lässt Windows unverändert |
-| `yoga winmodus effizienz\|ausgeglichen\|leistung` | Nur den Windows-Energiemodus |
-| `yoga laden normal\|schonen\|schnell` | Lademodus (schonen = Erhaltungsmodus ~80 %) |
-| `yoga boost an\|aus\|effizient [--ac\|--dc]` | CPU-Turbo |
-| `yoga cpumax 5-100 [--ac\|--dc]` | Max. Prozessorleistung |
-| `yoga plan [name\|nr]` | Windows-Energiepläne |
-| `yoga touch\|stift\|touchpad an\|aus` | Eingabegeräte (Admin/UAC) |
-| `yoga fnlock an\|aus` | Fn-Lock |
-| `yoga tastatur aus\|niedrig\|hoch\|auto` | Tastaturbeleuchtung |
-| `yoga usb an\|aus` | USB-Laden im ausgeschalteten Zustand oder im Standby |
-| `yoga hz [60\|120\|min\|max]` | Bildwiederholrate des internen Displays |
-| `yoga hell [0-100]` | Helligkeit |
+English is the canonical command language. The German command names remain available as aliases (`alias` column); the aliases behave exactly like their English counterparts.
 
-## Selbst bauen
+| Command | Alias | Effect |
+|---|---|---|
+| `yoga` / `yoga status` | `s` | Everything at a glance |
+| `yoga live [sec]` | `watch`, `w` | Live monitor with hotkeys (1/2/3 mode, c charge, h Hz, k light, f Fn, t touch, s sort, q quit) |
+| `yoga top [count]` | — | Processes by CPU, GPU, RAM and ≈ watts |
+| `yoga apps [hours] [--battery]` | `energy`, `energie`, `--akku` | Energy per app from the Windows energy estimate (admin/UAC) |
+| `yoga battery [--report]` | `bat`, `akku` | Battery health, cycles, voltage; `--report` opens the Windows battery report |
+| `yoga mode quiet\|balanced\|performance` | `m`, `modus` | Lenovo performance mode and matching Windows power mode; `--lenovo-only` (alias `--nur-lenovo`) leaves Windows unchanged |
+| `yoga winmode efficiency\|balanced\|performance` | `winmodus` | Windows power mode only |
+| `yoga charge normal\|conservation\|rapid` | `c`, `laden` | Charge mode (conservation = ~80 % holding mode) |
+| `yoga boost on\|off\|efficient [--ac\|--dc]` | — | CPU turbo |
+| `yoga cpumax 5-100 [--ac\|--dc]` | — | Maximum processor state |
+| `yoga plan [name\|number]` | — | Windows power plans |
+| `yoga touch\|pen\|touchpad on\|off` | `stift` (pen) | Input devices (admin/UAC) |
+| `yoga fnlock on\|off` | `fn` | Fn lock |
+| `yoga keyboard off\|low\|high\|auto` | `kbd`, `tastatur`, `light`, `licht` | Keyboard backlight |
+| `yoga usb on\|off` | — | USB charging while off or in standby |
+| `yoga hz [60\|120\|min\|max]` | — | Refresh rate of the internal display |
+| `yoga brightness [0-100]` | `hell` | Brightness |
+| `yoga help` | `-h`, `--help`, `/?`, `hilfe` | Help |
+
+German command names and their arguments (for example `yoga akku`, `yoga modus spar`, `yoga laden schonen`, `yoga tastatur aus`, `yoga hell 50`) keep working through aliases.
+
+### Language selection
+
+```bat
+set YOGA_LANG=zh-Hans
+yoga help
+set YOGA_LANG=de
+YogaPanel.exe
+```
+
+`YOGA_LANG` accepts `en`, `zh-Hans` and `de`; any other value falls back to English. Without `YOGA_LANG`, the CLI always speaks English and the GUI uses the Windows UI language (English if that language is not supported).
+
+## Building from source
 
 ```bat
 git clone https://github.com/Jsplice/yoga-panel.git
@@ -52,23 +71,23 @@ cd yoga-panel
 build.cmd
 ```
 
-`build.cmd` nutzt den C#-Compiler, der mit dem .NET Framework in Windows mitkommt. Es muss nichts installiert werden.
+`build.cmd` uses the C# compiler that comes with the .NET Framework in Windows; nothing else has to be installed. It compiles the `.resx` resources with `tools\ResxToResources.cs` and writes the `zh-Hans` and `de` satellite resource assemblies next to the EXEs.
 
-## Technik
+## Technology
 
-Alle Lenovo-Funktionen laufen über den Lenovo-Treiber `\\.\EnergyDrv` (AcpiVpc.sys) und brauchen keine Admin-Rechte. Auf dem 16ILL10 verifiziert:
+All Lenovo features go through the Lenovo driver `\\.\EnergyDrv` (AcpiVpc.sys) and need no administrator rights. Verified on the 16ILL10:
 
-| IOCTL | ACPI | Nutzung |
+| IOCTL | ACPI | Use |
 |---|---|---|
-| `0x8310213C` | DYTC | Leistungsmodus: GET = 2; SET sparen `0x13B001`, max `0x12B001`, Standard `0x1FB001` |
-| `0x831020F8` | GBMD/SBMC | Lademodus: 0xFF lesen (Bit 5 = schonen, Bit 2 = schnell); 3/5 schonen an/aus, 7/8 schnell an/aus |
-| `0x831020E8` | HALS/SALS | 2 lesen (Bit 10 = Fn-Lock, Bit 7 = USB-Laden); 0x0E/0x0F Fn-Lock an/aus, 0x0A/0x0B USB an/aus |
-| `0x83102144` | KBLC | 1 = Typ abfragen; 2\|Typ<<4 = lesen; 3\|Typ<<4\|Stufe<<16 = setzen |
+| `0x8310213C` | DYTC | Performance mode: GET = 2; SET battery saver `0x13B001`, max `0x12B001`, standard `0x1FB001` |
+| `0x831020F8` | GBMD/SBMC | Charge mode: read 0xFF (bit 5 = conservation, bit 2 = rapid); 3/5 conservation on/off, 7/8 rapid on/off |
+| `0x831020E8` | HALS/SALS | Read 2 (bit 10 = Fn lock, bit 7 = USB charging); 0x0E/0x0F Fn lock on/off, 0x0A/0x0B USB on/off |
+| `0x83102144` | KBLC | 1 = query type; 2\|type<<4 = read; 3\|type<<4\|level<<16 = set |
 
-Die Legion-Schnittstellen (`LENOVO_GAMEZONE_DATA` & Co.) gibt es zwar, die Firmware des Yoga implementiert sie aber nicht. Deshalb funktioniert das Legion Toolkit hier schlecht.
+The Legion interfaces (`LENOVO_GAMEZONE_DATA` and friends) exist on the Yoga, but its firmware does not implement them; that is why the Legion Toolkit does not work well here.
 
-Messwerte: Intel RAPL über die Leistungszähler „Energy Meter“ (Watt für SoC, Kerne, GPU und RAM), PDH mit englischen Zählernamen (unabhängig von der Systemsprache), Prozesse über `NtQuerySystemInformation`, App-Energie über `powercfg /srumutil`. Mehr in der [Dokumentation](https://jsplice.github.io/yoga-panel/doku.html#technik).
+Measurements: Intel RAPL via the "Energy Meter" Windows performance counters (watts for SoC, cores, GPU and RAM), PDH with English counter names (independent of the system language), processes via `NtQuerySystemInformation`, app energy via `powercfg /srumutil`. More in the [documentation](https://jsplice.github.io/yoga-panel/doku.html#technology).
 
-## Lizenz
+## License
 
-[MIT](LICENSE). Kein offizielles Lenovo-Produkt; Nutzung auf eigene Verantwortung.
+[MIT](LICENSE). Not an official Lenovo product; use at your own risk.
