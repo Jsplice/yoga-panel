@@ -150,3 +150,9 @@ footer .wrap { display: flex; gap: 18px; flex-wrap: wrap; justify-content: space
   .nav .links { gap: 14px; }
 }
 .split > * { min-width: 0; }
+
+/* Language switcher */
+.lang-switch { display: flex; justify-content: flex-end; gap: 16px; max-width: var(--max); margin: 0 auto; padding: 8px 24px 0; font-size: 13px; color: var(--dim); }
+.lang-switch a { color: var(--dim); }
+.lang-switch a:hover { color: var(--text); }
+.lang-switch a.active { color: var(--text); font-weight: 600; }

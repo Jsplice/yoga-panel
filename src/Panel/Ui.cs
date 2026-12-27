@@ -261,7 +261,7 @@ namespace YogaTool.Panel
             if (!string.IsNullOrEmpty(Hint) || Busy)
             {
                 int lw = Th.W(g, Label, Th.F(9.5f));
-                Th.TxtL(g, Busy ? "wird geändert …" : Hint, Th.F(8f), Th.Dim, new Rectangle(lx + lw + Th.P(8), Th.P(1), Width - tw - lw - Th.P(18), Height));
+                Th.TxtL(g, Busy ? L.Get("UI_Toggle_Busy") : Hint, Th.F(8f), Th.Dim, new Rectangle(lx + lw + Th.P(8), Th.P(1), Width - tw - lw - Th.P(18), Height));
             }
             Color trackC = !Available ? Th.Track : Th.Mix(Th.Track, Accent, anim);
             using (var p = Th.Round(tr, th / 2f)) using (var b = new SolidBrush(trackC)) g.FillPath(b, p);

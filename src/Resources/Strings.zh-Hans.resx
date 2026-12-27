@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="CLI_AdminNeeded" xml:space="preserve"><value>需要管理员权限 – 请在 UAC 提示中确认 …</value></data>
+  <data name="CLI_AppsAvg" xml:space="preserve"><value> · 平均 {0} W，共 {1} 小时</value></data>
+  <data name="CLI_AppsColApp" xml:space="preserve"><value>应用</value></data>
+  <data name="CLI_AppsColParts" xml:space="preserve"><value>  CPU  显示  网络  磁盘  其他</value></data>
+  <data name="CLI_AppsColShare" xml:space="preserve"><value>占比</value></data>
+  <data name="CLI_AppsColWh" xml:space="preserve"><value>≈ Wh</value></data>
+  <data name="CLI_AppsFooter" xml:space="preserve"><value> 合计 ≈ {0} Wh · CPU…其他 列 = 应用能耗的各项占比 %</value></data>
+  <data name="CLI_AppsMeasured" xml:space="preserve"><value>实测</value></data>
+  <data name="CLI_AppsMeasuredBreakdown" xml:space="preserve"><value>（核心 {0} · 内存 {1}）</value></data>
+  <data name="CLI_AppsNoData" xml:space="preserve"><value>该时间段没有能耗数据。</value></data>
+  <data name="CLI_AppsSubBatteryOnly" xml:space="preserve"><value> · 仅电池供电</value></data>
+  <data name="CLI_AppsSubLast" xml:space="preserve"><value> · 最近 {0} 小时</value></data>
+  <data name="CLI_AppsSubSource" xml:space="preserve"><value> · 来源：Windows 能耗估算（SRUM）</value></data>
+  <data name="CLI_AppsTitle" xml:space="preserve"><value>各应用能耗</value></data>
+  <data name="CLI_AppUnassigned" xml:space="preserve"><value>（未分配）</value></data>
+  <data name="CLI_AppUnknown" xml:space="preserve"><value>（未知）</value></data>
+  <data name="CLI_BacklightLine" xml:space="preserve"><value>背光 {0}</value></data>
+  <data name="CLI_BatteryCapacityLine" xml:space="preserve"><value>{0}，共 {1} Wh</value></data>
+  <data name="CLI_BatteryHealthLine" xml:space="preserve"><value>{0} {1} %（额定容量 {2} Wh）</value></data>
+  <data name="CLI_BatteryReportFailed" xml:space="preserve"><value>无法生成报告。</value></data>
+  <data name="CLI_BatteryReportOpened" xml:space="preserve"><value>已打开报告：{0}</value></data>
+  <data name="CLI_BatteryTip" xml:space="preserve"><value> 提示：'yoga charge conservation' 将电池保持在约 80 % – 适合长期接通电源使用。</value></data>
+  <data name="CLI_Boost_Aggressive" xml:space="preserve"><value>激进</value></data>
+  <data name="CLI_Boost_AggressiveGuaranteed" xml:space="preserve"><value>激进（保证）</value></data>
+  <data name="CLI_Boost_Efficient" xml:space="preserve"><value>高效</value></data>
+  <data name="CLI_Boost_EfficientAggressive" xml:space="preserve"><value>高效激进</value></data>
+  <data name="CLI_Boost_EfficientAggressiveGuaranteed" xml:space="preserve"><value>高效激进（保证）</value></data>
+  <data name="CLI_Boost_Off" xml:space="preserve"><value>关</value></data>
+  <data name="CLI_Boost_On" xml:space="preserve"><value>开</value></data>
+  <data name="CLI_BoostHint" xml:space="preserve"><value> 关闭加速可显著降低电池功耗，但会损失峰值性能。</value></data>
+  <data name="CLI_Cancelled" xml:space="preserve"><value>已取消。</value></data>
+  <data name="CLI_Charge_Conservation" xml:space="preserve"><value>保养（保持模式 ~80 %）</value></data>
+  <data name="CLI_Charge_Normal" xml:space="preserve"><value>标准</value></data>
+  <data name="CLI_Charge_Rapid" xml:space="preserve"><value>快充</value></data>
+  <data name="CLI_Charge_Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="CLI_ChargeUsageHint" xml:space="preserve"><value> 更改：yoga charge normal | conservation | rapid</value></data>
+  <data name="CLI_ChargingWatts" xml:space="preserve"><value>充电中 {0} W</value></data>
+  <data name="CLI_CpuLine" xml:space="preserve"><value>{0} % · {1} GHz · {2}</value></data>
+  <data name="CLI_CpuTurboLine" xml:space="preserve"><value>接通电源 {0} · 电池 {1}</value></data>
+  <data name="CLI_Device_NotFound" xml:space="preserve"><value>{0}：未找到内置设备。</value></data>
+  <data name="CLI_Device_Pen" xml:space="preserve"><value>触控笔</value></data>
+  <data name="CLI_Device_Touchpad" xml:space="preserve"><value>触控板</value></data>
+  <data name="CLI_Device_Touchscreen" xml:space="preserve"><value>触摸屏</value></data>
+  <data name="CLI_DischargingWatts" xml:space="preserve"><value>放电中 {0} W</value></data>
+  <data name="CLI_DisplayLine" xml:space="preserve"><value>{0} · {1} · 亮度 {2} %</value></data>
+  <data name="CLI_DriverMissing" xml:space="preserve"><value>缺少 EnergyDrv 驱动 – Lenovo 功能不可用</value></data>
+  <data name="CLI_EnergySaverSuffix" xml:space="preserve"><value> · 节能模式已开启</value></data>
+  <data name="CLI_FnQHint" xml:space="preserve"><value>   （Fn+Q / yoga mode）</value></data>
+  <data name="CLI_FullIn" xml:space="preserve"><value> · 约 {0} 后充满</value></data>
+  <data name="CLI_HealthLine" xml:space="preserve"><value>{0} / {1} Wh（{2} %）· {3} 次循环</value></data>
+  <data name="CLI_Help_AliasNote" xml:space="preserve"><value>原有德语命令别名仍然可用（兼容性）。</value></data>
+  <data name="CLI_HelpCmd_Apps" xml:space="preserve"><value>yoga apps [hours] [--battery]</value></data>
+  <data name="CLI_HelpCmd_Battery" xml:space="preserve"><value>yoga battery [--report]</value></data>
+  <data name="CLI_HelpCmd_Boost" xml:space="preserve"><value>yoga boost on|off|efficient [--ac|--dc]</value></data>
+  <data name="CLI_HelpCmd_Brightness" xml:space="preserve"><value>yoga brightness [0-100]</value></data>
+  <data name="CLI_HelpCmd_Charge" xml:space="preserve"><value>yoga charge normal|conservation|rapid</value></data>
+  <data name="CLI_HelpCmd_CpuMax" xml:space="preserve"><value>yoga cpumax 5-100 [--ac|--dc]</value></data>
+  <data name="CLI_HelpCmd_FnLock" xml:space="preserve"><value>yoga fnlock on|off</value></data>
+  <data name="CLI_HelpCmd_Hz" xml:space="preserve"><value>yoga hz [60|120|min|max]</value></data>
+  <data name="CLI_HelpCmd_Keyboard" xml:space="preserve"><value>yoga keyboard off|low|high|auto</value></data>
+  <data name="CLI_HelpCmd_Live" xml:space="preserve"><value>yoga live [sec]</value></data>
+  <data name="CLI_HelpCmd_Mode" xml:space="preserve"><value>yoga mode quiet|balanced|performance</value></data>
+  <data name="CLI_HelpCmd_Pen" xml:space="preserve"><value>yoga pen on|off</value></data>
+  <data name="CLI_HelpCmd_Plan" xml:space="preserve"><value>yoga plan [name|number]</value></data>
+  <data name="CLI_HelpCmd_Status" xml:space="preserve"><value>yoga [status]</value></data>
+  <data name="CLI_HelpCmd_Top" xml:space="preserve"><value>yoga top [count]</value></data>
+  <data name="CLI_HelpCmd_Touch" xml:space="preserve"><value>yoga touch on|off</value></data>
+  <data name="CLI_HelpCmd_Touchpad" xml:space="preserve"><value>yoga touchpad on|off</value></data>
+  <data name="CLI_HelpCmd_Usb" xml:space="preserve"><value>yoga usb on|off</value></data>
+  <data name="CLI_HelpCmd_WinMode" xml:space="preserve"><value>yoga winmode efficiency|balanced|performance</value></data>
+  <data name="CLI_HelpDesc_Apps" xml:space="preserve"><value>按应用查看 Windows 统计的能耗（管理员）</value></data>
+  <data name="CLI_HelpDesc_Battery" xml:space="preserve"><value>电池详情、健康度、循环次数</value></data>
+  <data name="CLI_HelpDesc_Boost" xml:space="preserve"><value>CPU 加速（睿频）</value></data>
+  <data name="CLI_HelpDesc_Brightness" xml:space="preserve"><value>屏幕亮度</value></data>
+  <data name="CLI_HelpDesc_Charge" xml:space="preserve"><value>充电模式（conservation = 约 80 % 保养模式）</value></data>
+  <data name="CLI_HelpDesc_CpuMax" xml:space="preserve"><value>处理器最大频率百分比</value></data>
+  <data name="CLI_HelpDesc_FnLock" xml:space="preserve"><value>Fn 锁定</value></data>
+  <data name="CLI_HelpDesc_Hz" xml:space="preserve"><value>内置显示屏刷新率</value></data>
+  <data name="CLI_HelpDesc_Keyboard" xml:space="preserve"><value>键盘背光</value></data>
+  <data name="CLI_HelpDesc_Live" xml:space="preserve"><value>实时监控：功率、CPU/GPU、耗电排行与快捷键</value></data>
+  <data name="CLI_HelpDesc_Mode" xml:space="preserve"><value>Lenovo 性能模式及对应的 Windows 电源模式</value></data>
+  <data name="CLI_HelpDesc_Pen" xml:space="preserve"><value>触控笔输入（管理员）</value></data>
+  <data name="CLI_HelpDesc_Plan" xml:space="preserve"><value>查看或切换 Windows 电源计划</value></data>
+  <data name="CLI_HelpDesc_Status" xml:space="preserve"><value>一览全部状态</value></data>
+  <data name="CLI_HelpDesc_Top" xml:space="preserve"><value>按 CPU/GPU/内存排列程序（测量 1 秒）</value></data>
+  <data name="CLI_HelpDesc_Touch" xml:space="preserve"><value>触摸屏（管理员）</value></data>
+  <data name="CLI_HelpDesc_Touchpad" xml:space="preserve"><value>触控板（管理员）</value></data>
+  <data name="CLI_HelpDesc_Usb" xml:space="preserve"><value>关机 / 待机时 USB 充电</value></data>
+  <data name="CLI_HelpDesc_WinMode" xml:space="preserve"><value>仅设置 Windows 电源模式</value></data>
+  <data name="CLI_HelpGroup_Energy" xml:space="preserve"><value>能源</value></data>
+  <data name="CLI_HelpGroup_Hardware" xml:space="preserve"><value>Yoga 硬件</value></data>
+  <data name="CLI_HelpGroup_Overview" xml:space="preserve"><value>概览</value></data>
+  <data name="CLI_HelpTitle" xml:space="preserve"><value> – Lenovo Yoga 控制与统计</value></data>
+  <data name="CLI_HzAvailable" xml:space="preserve"><value>  可用：{0} Hz</value></data>
+  <data name="CLI_KeyboardLine" xml:space="preserve"><value>Fn-Lock {0} · 键盘背光 {1}</value></data>
+  <data name="CLI_Label_Battery" xml:space="preserve"><value>电池</value></data>
+  <data name="CLI_Label_Brightness" xml:space="preserve"><value>亮度</value></data>
+  <data name="CLI_Label_Capacity" xml:space="preserve"><value>容量</value></data>
+  <data name="CLI_Label_Charge" xml:space="preserve"><value>电量</value></data>
+  <data name="CLI_Label_ChargeMode" xml:space="preserve"><value>充电模式</value></data>
+  <data name="CLI_Label_Cpu" xml:space="preserve"><value>CPU</value></data>
+  <data name="CLI_Label_CpuMax" xml:space="preserve"><value>CPU 最大值</value></data>
+  <data name="CLI_Label_CpuTurbo" xml:space="preserve"><value>CPU 加速</value></data>
+  <data name="CLI_Label_Cycles" xml:space="preserve"><value>循环次数</value></data>
+  <data name="CLI_Label_Display" xml:space="preserve"><value>显示器</value></data>
+  <data name="CLI_Label_Health" xml:space="preserve"><value>健康度</value></data>
+  <data name="CLI_Label_Input" xml:space="preserve"><value>输入设备</value></data>
+  <data name="CLI_Label_Keyboard" xml:space="preserve"><value>键盘</value></data>
+  <data name="CLI_Label_Lenovo" xml:space="preserve"><value>Lenovo</value></data>
+  <data name="CLI_Label_LenovoMode" xml:space="preserve"><value>Lenovo 模式</value></data>
+  <data name="CLI_Label_Memory" xml:space="preserve"><value>内存</value></data>
+  <data name="CLI_Label_Mode" xml:space="preserve"><value>模式</value></data>
+  <data name="CLI_Label_Model" xml:space="preserve"><value>型号</value></data>
+  <data name="CLI_Label_Posture" xml:space="preserve"><value>姿态</value></data>
+  <data name="CLI_Label_Power" xml:space="preserve"><value>功耗</value></data>
+  <data name="CLI_Label_UsbCharging" xml:space="preserve"><value>USB 充电</value></data>
+  <data name="CLI_Label_Voltage" xml:space="preserve"><value>电压</value></data>
+  <data name="CLI_Label_Windows" xml:space="preserve"><value>Windows</value></data>
+  <data name="CLI_LiveChargeMode" xml:space="preserve"><value>充电模式：{0}</value></data>
+  <data name="CLI_LiveChargePiece" xml:space="preserve"><value> · 充电 {0}</value></data>
+  <data name="CLI_LiveDisplay" xml:space="preserve"><value>显示器：{0} Hz</value></data>
+  <data name="CLI_LiveFnLock" xml:space="preserve"><value>Fn-Lock：{0}</value></data>
+  <data name="CLI_LiveHint" xml:space="preserve"><value>   [1] 节能 [2] 自动 [3] 极致  [c] 充电 [h] Hz [k] 灯光 [f] Fn [t] 触摸 [s] 排序 [q] 退出</value></data>
+  <data name="CLI_LiveKeyboard" xml:space="preserve"><value>键盘：{0}</value></data>
+  <data name="CLI_LiveModeBalanced" xml:space="preserve"><value>模式：智能</value></data>
+  <data name="CLI_LiveModePerformance" xml:space="preserve"><value>模式：极致性能</value></data>
+  <data name="CLI_LiveModeQuiet" xml:space="preserve"><value>模式：节能</value></data>
+  <data name="CLI_LiveSort" xml:space="preserve"><value>排序：{0}</value></data>
+  <data name="CLI_LiveTitle" xml:space="preserve"><value>Yoga 实时监控</value></data>
+  <data name="CLI_LiveTouchCancelled" xml:space="preserve"><value>触摸屏：已取消</value></data>
+  <data name="CLI_LiveTouchToggled" xml:space="preserve"><value>触摸屏已切换</value></data>
+  <data name="CLI_LiveWattFootnote" xml:space="preserve"><value> ≈ 瓦 = 按占比粗略分配测得的核心/GPU 功耗</value></data>
+  <data name="CLI_MemoryDetails" xml:space="preserve"><value> · 提交 {0}/{1} GB · 页面文件 {2} % · 分页 {3} 页/秒</value></data>
+  <data name="CLI_MemoryUsed" xml:space="preserve"><value>{0} / {1} GB（{2} %）</value></data>
+  <data name="CLI_Mode_Balanced" xml:space="preserve"><value>智能（均衡）</value></data>
+  <data name="CLI_Mode_Performance" xml:space="preserve"><value>极致性能</value></data>
+  <data name="CLI_Mode_Quiet" xml:space="preserve"><value>节能</value></data>
+  <data name="CLI_Mode_Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="CLI_ModeUsageHint" xml:space="preserve"><value> 更改：yoga mode quiet | balanced | performance   （--lenovo-only 不修改 Windows 设置）</value></data>
+  <data name="CLI_NoBattery" xml:space="preserve"><value>无电池</value></data>
+  <data name="CLI_NoBatteryFound" xml:space="preserve"><value>未找到电池。</value></data>
+  <data name="CLI_Off" xml:space="preserve"><value>关</value></data>
+  <data name="CLI_On" xml:space="preserve"><value>开</value></data>
+  <data name="CLI_OnAcNotCharging" xml:space="preserve"><value>接通电源，未充电</value></data>
+  <data name="CLI_Posture_Laptop" xml:space="preserve"><value>笔记本</value></data>
+  <data name="CLI_Posture_Tablet" xml:space="preserve"><value>平板</value></data>
+  <data name="CLI_PowerBreakdown" xml:space="preserve"><value>（核心 {0} · GPU {1} · 内存 {2}）</value></data>
+  <data name="CLI_PowerSoc" xml:space="preserve"><value>SoC {0}</value></data>
+  <data name="CLI_ProcsHeaderCount" xml:space="preserve"><value>数量</value></data>
+  <data name="CLI_ProcsHeaderCpu" xml:space="preserve"><value>CPU %</value></data>
+  <data name="CLI_ProcsHeaderGpu" xml:space="preserve"><value>GPU %</value></data>
+  <data name="CLI_ProcsHeaderName" xml:space="preserve"><value>程序</value></data>
+  <data name="CLI_ProcsHeaderRam" xml:space="preserve"><value>RAM MB</value></data>
+  <data name="CLI_ProcsHeaderWatt" xml:space="preserve"><value>≈ 瓦</value></data>
+  <data name="CLI_Sort_Watt" xml:space="preserve"><value>≈ 瓦</value></data>
+  <data name="CLI_TimeLeft" xml:space="preserve"><value> · 剩余约 {0}</value></data>
+  <data name="CLI_UnknownCommand" xml:space="preserve"><value>未知命令：{0}</value></data>
+  <data name="CLI_UsbLine" xml:space="preserve"><value>关机/待机时 {0}</value></data>
+  <data name="CLI_WindowsLine" xml:space="preserve"><value>{0} · 计划 {1}</value></data>
+  <data name="UI_Battery_Charging" xml:space="preserve"><value>充电中 · {0} W</value></data>
+  <data name="UI_Battery_Discharging" xml:space="preserve"><value>放电中 · {0} W</value></data>
+  <data name="UI_Battery_FullIn" xml:space="preserve"><value>约 {0} 后充满</value></data>
+  <data name="UI_Battery_Header" xml:space="preserve"><value>电池</value></data>
+  <data name="UI_Battery_HealthLine" xml:space="preserve"><value>健康度 {0} % · {1} 次循环 · {2}/{3} Wh</value></data>
+  <data name="UI_Battery_NotCharging" xml:space="preserve"><value>未充电 · {0}</value></data>
+  <data name="UI_Battery_NotFound" xml:space="preserve"><value>未找到电池</value></data>
+  <data name="UI_Battery_OnAc" xml:space="preserve"><value>接通电源</value></data>
+  <data name="UI_Battery_TimeLeft" xml:space="preserve"><value>剩余约 {0}</value></data>
+  <data name="UI_Caption_Brightness" xml:space="preserve"><value>亮度</value></data>
+  <data name="UI_Caption_ChargeMode" xml:space="preserve"><value>充电模式</value></data>
+  <data name="UI_Caption_Display" xml:space="preserve"><value>显示器</value></data>
+  <data name="UI_Caption_KeyboardLight" xml:space="preserve"><value>键盘背光</value></data>
+  <data name="UI_Caption_PowerMode" xml:space="preserve"><value>性能模式</value></data>
+  <data name="UI_Caption_TimeRange" xml:space="preserve"><value>时间范围</value></data>
+  <data name="UI_Caption_Update" xml:space="preserve"><value>刷新间隔</value></data>
+  <data name="UI_Charge_Conservation" xml:space="preserve"><value>保养</value></data>
+  <data name="UI_Charge_Normal" xml:space="preserve"><value>标准</value></data>
+  <data name="UI_Charge_Note" xml:space="preserve"><value>保养模式保持约 80 %</value></data>
+  <data name="UI_Charge_Rapid" xml:space="preserve"><value>快充</value></data>
+  <data name="UI_ChargeMode_Conservation" xml:space="preserve"><value>保养模式</value></data>
+  <data name="UI_ChargeMode_Normal" xml:space="preserve"><value>标准</value></data>
+  <data name="UI_ChargeMode_Rapid" xml:space="preserve"><value>快充</value></data>
+  <data name="UI_Chart_AgoHours" xml:space="preserve"><value>{0}:{1} 小时前</value></data>
+  <data name="UI_Chart_AgoMinutes" xml:space="preserve"><value>{0}:{1} 分钟前</value></data>
+  <data name="UI_Chart_AgoSeconds" xml:space="preserve"><value>{0} 秒前</value></data>
+  <data name="UI_Chart_Collecting" xml:space="preserve"><value>正在采集读数 …</value></data>
+  <data name="UI_Chart_MemTitle" xml:space="preserve"><value>内存</value></data>
+  <data name="UI_Chart_MinuteAverageSuffix" xml:space="preserve"><value> · 1 分钟均值</value></data>
+  <data name="UI_Chart_NoDataMinutes" xml:space="preserve"><value>该时间段暂无数据 – 历史数据每分钟汇总一次</value></data>
+  <data name="UI_Chart_Now" xml:space="preserve"><value>现在</value></data>
+  <data name="UI_Chart_PowerTitle" xml:space="preserve"><value>功耗</value></data>
+  <data name="UI_Chart_SubBatteryPower" xml:space="preserve"><value>芯片 · 电池总放电 {0} W</value></data>
+  <data name="UI_Chart_SubChipPower" xml:space="preserve"><value>芯片功耗（SoC + 内存）</value></data>
+  <data name="UI_Chart_TempTitle" xml:space="preserve"><value>温度</value></data>
+  <data name="UI_Chart_UtilTitle" xml:space="preserve"><value>利用率</value></data>
+  <data name="UI_KbdItem_Auto" xml:space="preserve"><value>自动</value></data>
+  <data name="UI_KbdItem_Off" xml:space="preserve"><value>关</value></data>
+  <data name="UI_KbdItem_On" xml:space="preserve"><value>开</value></data>
+  <data name="UI_KbdName_Auto" xml:space="preserve"><value>自动</value></data>
+  <data name="UI_KbdName_High" xml:space="preserve"><value>高</value></data>
+  <data name="UI_KbdName_Low" xml:space="preserve"><value>低</value></data>
+  <data name="UI_KbdName_Off" xml:space="preserve"><value>关</value></data>
+  <data name="UI_KbdName_On" xml:space="preserve"><value>开</value></data>
+  <data name="UI_Mem_Sub" xml:space="preserve"><value>共 {0} GB（{1} %） · 提交 {2}/{3} GB · 页面文件 {4} %</value></data>
+  <data name="UI_Mode_Balanced" xml:space="preserve"><value>智能</value></data>
+  <data name="UI_Mode_Note" xml:space="preserve"><value>也可用 Fn+Q</value></data>
+  <data name="UI_Mode_Performance" xml:space="preserve"><value>极致</value></data>
+  <data name="UI_Mode_Quiet" xml:space="preserve"><value>节能</value></data>
+  <data name="UI_PowerOverlay_Balanced" xml:space="preserve"><value>均衡</value></data>
+  <data name="UI_PowerOverlay_BestEfficiency" xml:space="preserve"><value>最佳能效</value></data>
+  <data name="UI_PowerOverlay_BestPerformance" xml:space="preserve"><value>最佳性能</value></data>
+  <data name="UI_PowerOverlay_BetterPerformance" xml:space="preserve"><value>更好的性能</value></data>
+  <data name="UI_Procs_AdminNote" xml:space="preserve"><value>Windows 会按应用记录能耗。读取数据需要一次管理员授权（UAC）。</value></data>
+  <data name="UI_Procs_AvgPower" xml:space="preserve"><value> · 平均 {0} W</value></data>
+  <data name="UI_Procs_ChipMeasured" xml:space="preserve"><value>芯片实测：{0} Wh</value></data>
+  <data name="UI_Procs_ColDisplay" xml:space="preserve"><value>显示</value></data>
+  <data name="UI_Procs_ColName" xml:space="preserve"><value>名称</value></data>
+  <data name="UI_Procs_ColNet" xml:space="preserve"><value>网络</value></data>
+  <data name="UI_Procs_ColWatt" xml:space="preserve"><value>≈ 瓦</value></data>
+  <data name="UI_Procs_Header" xml:space="preserve"><value>程序</value></data>
+  <data name="UI_Procs_IdleHint" xml:space="preserve"><value>点击加载过去 24 小时的能耗数据</value></data>
+  <data name="UI_Procs_LoadError" xml:space="preserve"><value>错误：{0} – 点击重试</value></data>
+  <data name="UI_Procs_Loading" xml:space="preserve"><value>正在读取 Windows 能耗数据 …</value></data>
+  <data name="UI_Procs_Reload" xml:space="preserve"><value>重新加载</value></data>
+  <data name="UI_Procs_Tab24h" xml:space="preserve"><value>24 小时</value></data>
+  <data name="UI_Procs_TabLive" xml:space="preserve"><value>实时</value></data>
+  <data name="UI_Procs_Title24h" xml:space="preserve"><value>过去 24 小时能耗</value></data>
+  <data name="UI_Procs_TitleLive" xml:space="preserve"><value>当前耗电大户</value></data>
+  <data name="UI_Procs_WattFootnote" xml:space="preserve"><value>≈ 瓦：测得的 CPU 核心 / GPU 功耗，按利用率比例分摊</value></data>
+  <data name="UI_Range_15m" xml:space="preserve"><value>15 分钟</value></data>
+  <data name="UI_Range_1h" xml:space="preserve"><value>1 小时</value></data>
+  <data name="UI_Range_1m" xml:space="preserve"><value>1 分钟</value></data>
+  <data name="UI_Range_24h" xml:space="preserve"><value>24 小时</value></data>
+  <data name="UI_Range_5m" xml:space="preserve"><value>5 分钟</value></data>
+  <data name="UI_Range_6h" xml:space="preserve"><value>6 小时</value></data>
+  <data name="UI_Rate_05" xml:space="preserve"><value>0.5 秒</value></data>
+  <data name="UI_Rate_1" xml:space="preserve"><value>1 秒</value></data>
+  <data name="UI_Rate_2" xml:space="preserve"><value>2 秒</value></data>
+  <data name="UI_Rate_5" xml:space="preserve"><value>5 秒</value></data>
+  <data name="UI_Series_Battery" xml:space="preserve"><value>电池</value></data>
+  <data name="UI_Series_Chip" xml:space="preserve"><value>芯片</value></data>
+  <data name="UI_Series_Commit" xml:space="preserve"><value>提交</value></data>
+  <data name="UI_Series_Cores" xml:space="preserve"><value>核心</value></data>
+  <data name="UI_Series_PageFile" xml:space="preserve"><value>页面文件</value></data>
+  <data name="UI_Series_Paging" xml:space="preserve"><value>分页</value></data>
+  <data name="UI_Series_SocRest" xml:space="preserve"><value>SoC 其余</value></data>
+  <data name="UI_Series_Used" xml:space="preserve"><value>已用</value></data>
+  <data name="UI_Temp_Cool" xml:space="preserve"><value>凉爽</value></data>
+  <data name="UI_Temp_Hot" xml:space="preserve"><value>过热</value></data>
+  <data name="UI_Temp_Warm" xml:space="preserve"><value>温热</value></data>
+  <data name="UI_Toggle_AdminHint" xml:space="preserve"><value>管理员授权</value></data>
+  <data name="UI_Toggle_Autostart" xml:space="preserve"><value>随 Windows 启动</value></data>
+  <data name="UI_Toggle_AutostartHint" xml:space="preserve"><value>最小化到托盘</value></data>
+  <data name="UI_Toggle_Busy" xml:space="preserve"><value>正在更改 …</value></data>
+  <data name="UI_Toggle_FnLockHint" xml:space="preserve"><value>F1–F12 无需按 Fn</value></data>
+  <data name="UI_Toggle_Pad" xml:space="preserve"><value>触控板</value></data>
+  <data name="UI_Toggle_Pen" xml:space="preserve"><value>触控笔</value></data>
+  <data name="UI_Toggle_Touch" xml:space="preserve"><value>触摸屏</value></data>
+  <data name="UI_Toggle_Turbo" xml:space="preserve"><value>电池模式 CPU 加速</value></data>
+  <data name="UI_Toggle_TurboHint" xml:space="preserve"><value>关闭 = 更省电</value></data>
+  <data name="UI_Toggle_Usb" xml:space="preserve"><value>USB 充电</value></data>
+  <data name="UI_Toggle_UsbHint" xml:space="preserve"><value>关机 / 待机时</value></data>
+  <data name="Tray_Charge_Conservation" xml:space="preserve"><value>充电：保养（约 80 %）</value></data>
+  <data name="Tray_Charge_Normal" xml:space="preserve"><value>充电：标准</value></data>
+  <data name="Tray_Charge_Rapid" xml:space="preserve"><value>充电：快充</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>退出</value></data>
+  <data name="Tray_Mode_Balanced" xml:space="preserve"><value>智能</value></data>
+  <data name="Tray_Mode_Performance" xml:space="preserve"><value>极致性能</value></data>
+  <data name="Tray_Mode_Quiet" xml:space="preserve"><value>节能</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>打开 Yoga Panel</value></data>
+  <data name="Tray_Tooltip_Battery" xml:space="preserve"><value> · 电池 {0} %</value></data>
+  <data name="Tray_Tooltip_Charging" xml:space="preserve"><value> 充电中</value></data>
+  <data name="Tray_Tooltip_Chip" xml:space="preserve"><value>Yoga · 芯片 {0} W</value></data>
+  <data name="Tray_Tooltip_Discharging" xml:space="preserve"><value> ({0} W)</value></data>
+  <data name="Dialog_AdminDenied" xml:space="preserve"><value>管理员授权被拒绝</value></data>
+  <data name="Dialog_NoData" xml:space="preserve"><value>没有数据</value></data>
+  <data name="Dialog_YogaExeMissing" xml:space="preserve"><value>YogaPanel.exe 旁边缺少 yoga.exe</value></data>
+  <data name="Dialog_YogaExeMissingShort" xml:space="preserve"><value>缺少 yoga.exe</value></data>
+  <data name="Error_AutoNotSupported" xml:space="preserve"><value>不支持自动模式</value></data>
+  <data name="Error_BoostUsage" xml:space="preserve"><value>on | off | aggressive | efficient</value></data>
+  <data name="Error_BrightnessRange" xml:space="preserve"><value>数值范围 0–100</value></data>
+  <data name="Error_ChargeUsage" xml:space="preserve"><value>normal | conservation | rapid</value></data>
+  <data name="Error_CpuMaxRange" xml:space="preserve"><value>数值范围 5–100</value></data>
+  <data name="Error_DisplayRateRejected" xml:space="preserve"><value>刷新率 {0} Hz 被拒绝（代码 {1}）</value></data>
+  <data name="Error_HzNotAvailable" xml:space="preserve"><value>{0} Hz 不可用（{1}）</value></data>
+  <data name="Error_HzUsage" xml:space="preserve"><value>应为数字、min 或 max</value></data>
+  <data name="Error_KbdUsage" xml:space="preserve"><value>off | low | high</value></data>
+  <data name="Error_LenovoDriverUnavailable" xml:space="preserve"><value>无法连接 Lenovo 驱动（EnergyDrv）</value></data>
+  <data name="Error_ModeUnknown" xml:space="preserve"><value>未知模式：{0}（quiet | balanced | performance）</value></data>
+  <data name="Error_NoDisplay" xml:space="preserve"><value>未找到显示器</value></data>
+  <data name="Error_NoKeyboardBacklight" xml:space="preserve"><value>未找到可控制的键盘背光。</value></data>
+  <data name="Error_OnOffExpected" xml:space="preserve"><value>应为 on 或 off</value></data>
+  <data name="Error_PlanNotFound" xml:space="preserve"><value>未找到电源计划：{0}</value></data>
+  <data name="Error_Prefix" xml:space="preserve"><value>错误：</value></data>
+  <data name="Error_SrumNoData" xml:space="preserve"><value>powercfg /srumutil 未返回数据</value></data>
+  <data name="Error_UnknownSrumFormat" xml:space="preserve"><value>未知的 SRUM 格式</value></data>
+  <data name="Error_WinModeUsage" xml:space="preserve"><value>efficiency | balanced | performance</value></data>
+</root>
