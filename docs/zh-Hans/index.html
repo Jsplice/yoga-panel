@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoga Panel – 面向 Lenovo Yoga 7 2-in-1 的精简控制中心</title>
+<meta name="description" content="替代 Lenovo Vantage 和 Legion Toolkit：性能模式、充电模式、触摸 / 触控笔，以及功耗、CPU、内存和温度的实时图表。两个小型 EXE 文件，无后台服务。">
+<meta property="og:title" content="Yoga Panel">
+<meta property="og:description" content="面向 Lenovo Yoga 7 2-in-1 的精简控制中心 – 无需 Vantage，无后台服务。">
+<meta property="og:image" content="https://jsplice.github.io/yoga-panel/assets/screenshot.png">
+<meta name="theme-color" content="#101014">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238e7cff'/%3E%3Cstop offset='1' stop-color='%2340c8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M18 5 9 18h6l-2 9 9-13h-6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/yoga-panel/assets/style.css">
+</head>
+<body>
+<nav class="lang-switch" aria-label="Language">
+  <a href="../index.html">English</a>
+  <a class="active" href="index.html">简体中文</a>
+  <a href="../de/index.html">Deutsch</a>
+</nav>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e7cff"/><stop offset="1" stop-color="#40c8ff"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="url(#lg)"/><path d="M18 5 9 18h6l-2 9 9-13h-6z" fill="#fff"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><svg class="logo"><use href="#logo"/></svg>Yoga Panel</a>
+    <nav class="links">
+      <a href="#features" class="hide-s">功能</a>
+      <a href="#command-line" class="hide-s">命令行</a>
+      <a href="doku.html">文档</a>
+      <a href="https://github.com/Jsplice/yoga-panel">GitHub</a>
+    </nav>
+  </div>
+</header><main>
+  <div class="hero wrap">
+    <span class="pill"><b>●</b> 适用于 Lenovo Yoga 7 2-in-1 16ILL10 · Intel Lunar Lake</span>
+    <h1>你的 Yoga。<br><span class="grad">无需 Vantage。</span></h1>
+    <p class="lead">切换性能模式、充电模式、触摸和触控笔。然后实时查看哪些功能在消耗电量：功耗、CPU、内存和温度。两个小型 EXE 文件，无后台服务，无需账户。</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Jsplice/yoga-panel/releases/latest/download/YogaPanel.zip"><svg><use href="#i-dl"/></svg>下载</a>
+      <a class="btn ghost" href="https://github.com/Jsplice/yoga-panel"><svg><use href="#i-gh"/></svg>源代码</a>
+    </div>
+    <p class="meta">Windows 10/11 · ZIP 包含 YogaPanel.exe 和 yoga.exe · 约 340 KB · 无需安装</p>
+  </div>
+
+  <div class="shot">
+    <div class="frame"><img src="/yoga-panel/assets/screenshot.png" width="1451" height="875" alt="Yoga Panel：显示利用率、内存、功耗和温度的图表，右侧有电池和开关，下方是程序列表"></div>
+  </div>
+
+  <section id="features"><a id="funktionen"></a>
+    <div class="wrap">
+      <div class="kicker">功能</div><h2>Vantage 能做的所有事情，只是更快。</h2>
+      <p class="sub">Yoga Panel 会直接与设备中已运行的 Lenovo 驱动程序通信。因此，大多数切换操作既不需要服务，也不需要管理员权限。</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ico c-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/></svg></div><h3>实时图表</h3>
+          <p>按核心、GPU、SoC 和 RAM 堆叠显示的功耗。此外还显示利用率、带分页的内存以及芯片温度。时间范围从 1 分钟到 24 小时；历史记录会保留 48 小时。</p>
+        </div>
+        <div class="card">
+          <div class="ico c-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>性能模式</h3>
+          <p>节能、智能或极致——与 <kbd>Fn</kbd>+<kbd>Q</kbd> 相同的模式，并搭配相应的 Windows 电源模式。此外还包括 CPU 加速和最大处理器状态。</p>
+        </div>
+        <div class="card">
+          <div class="ico c-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/></svg></div><h3>电池与充电模式</h3>
+          <p>标准、保养（电量维持在约 80%）或快充模式。电池健康状态、循环次数、充电速率及剩余时间一目了然。</p>
+        </div>
+        <div class="card">
+          <div class="ico c-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9a2 2 0 0 1 4 0v3"/><path d="M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg></div><h3>触摸、触控笔、触摸板</h3>
+          <p>可单独关闭输入设备，例如在绘图时关闭触摸屏。此外还支持 Fn 锁定、待机 USB 充电、键盘背光、60/120 Hz 刷新率和亮度调节。</p>
+        </div>
+        <div class="card">
+          <div class="ico c-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h6M7 13h10M7 17h4"/></svg></div><h3>谁在耗电？</h3>
+          <p>程序列表显示预估功耗、CPU、GPU 和内存使用情况——可实时查看，也可查看过去 24 小时的 Windows 能源报告。</p>
+        </div>
+        <div class="card">
+          <div class="ico c-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16"/><rect x="14" y="5" width="6" height="8" rx="1.5"/><path d="M8 13V7"/></svg></div><h3>托盘中的静默状态</h3>
+          <p>托盘图标显示当前芯片功耗（单位：瓦），颜色由模式决定。右键单击可切换性能模式和充电模式。隐藏时，该应用会占用约 0.2% 的一个 CPU 核心。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="kicker">轻量级</div><h2>小巧到让你忘记它的存在</h2>
+      <p class="sub">无需安装运行时：Yoga Panel 使用 Windows 中已包含的 .NET Framework。</p>
+      <div class="stats">
+        <div class="stat"><div class="v" style="color:var(--violet)">~340 KB</div><div class="l">两个程序合计</div></div>
+        <div class="stat"><div class="v" style="color:var(--cyan)">0</div><div class="l">后台服务和驱动程序</div></div>
+        <div class="stat"><div class="v" style="color:var(--green)">~0.1 秒</div><div class="l">命令行启动</div></div>
+        <div class="stat"><div class="v" style="color:var(--orange)">0.2 %</div><div class="l">托盘中一个 CPU 核心的占用</div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="command-line"><a id="kommandozeile"></a>
+    <div class="wrap split">
+      <div>
+        <div class="kicker">命令行</div><h2><code style="font-size:.8em">yoga</code> 也提供一切功能</h2>
+        <p class="sub" style="margin-bottom:18px">适合使用脚本、快捷键以及偏好打字的用户。英语是标准命令语言；德语命令名称仍可作为别名使用。</p>
+        <ul>
+          <li><b>yoga</b> 可一目了然地显示所有信息</li>
+          <li><b>yoga live</b> 是一款带热键的实时监控工具</li>
+          <li><b>yoga apps 24</b> 可显示每个应用程序的能耗</li>
+          <li><b>yoga battery --report</b> 会打开 Windows 电池报告</li>
+        </ul>
+        <p><a href="doku.html#commands">文档中的所有命令 →</a></p>
+      </div>
+<pre><code><span style="color:var(--dim)">&gt;</span> yoga
+ Yoga 7 2-in-1 16ILL10 (83JT) · BIOS QPCN23WW
+ <span style="color:var(--dim)">Battery     </span> 100 % · on AC, not charging
+ <span style="color:var(--dim)">Health      </span> 64.8 / 70.0 Wh (93 %) · 80 cycles
+ <span style="color:var(--dim)">Charge mode </span> Normal
+ <span style="color:var(--dim)">Lenovo mode </span> Extreme performance
+ <span style="color:var(--dim)">Windows     </span> Best performance · Plan Balanced
+ <span style="color:var(--dim)">CPU turbo   </span> AC aggressive · Battery aggressive
+ <span style="color:var(--dim)">Power       </span> SoC 33.8 W (cores 26.5 · GPU 0.0 · RAM 0.4)
+ <span style="color:var(--dim)">CPU         </span> 100 % · 3.9 GHz · 48 °C
+ <span style="color:var(--dim)">Memory      </span> 20.6 / 31.5 GB (65 %) · Paging 1,349 pages/s
+ <span style="color:var(--dim)">Display     </span> 2880×1800 · 60 Hz · Brightness 46 %
+ <span style="color:var(--dim)">Keyboard    </span> Fn-Lock on · Backlight auto
+ <span style="color:var(--dim)">Input       </span> Touchscreen off · Pen off · Touchpad on
+
+<span style="color:var(--dim)">&gt;</span> yoga charge conservation
+<span style="color:var(--dim)">&gt;</span> yoga touch on
+<span style="color:var(--dim)">&gt;</span> yoga mode quiet</code></pre>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="dl" id="download"><h2>立即尝试</h2>
+      <p class="sub">下载 ZIP 文件，解压后启动 <code>YogaPanel.exe</code>。两个文件必须位于同一文件夹中。</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/Jsplice/yoga-panel/releases/latest/download/YogaPanel.zip"><svg><use href="#i-dl"/></svg>下载 YogaPanel.zip</a>
+        <a class="btn ghost" href="doku.html#installation">安装说明</a>
+      </div>
+      <p class="note">这些程序未经签名，因此 Windows SmartScreen 会在首次启动时询问：“更多信息”→“仍然运行”。如果您更愿意自行构建：请查看源代码中的 <code>build.cmd</code>。</p>
+    </div>
+  </div>
+</main><footer>
+  <div class="wrap">
+    <span>Yoga Panel · MIT 许可证 · 非 Lenovo 官方产品</span>
+    <span><a href="doku.html">文档</a> · <a href="https://github.com/Jsplice/yoga-panel/releases">发布版本</a> · <a href="https://github.com/Jsplice/yoga-panel/issues">报告问题</a></span>
+  </div>
+</footer>
+</body>
+</html>
